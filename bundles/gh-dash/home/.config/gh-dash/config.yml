@@ -1,0 +1,124 @@
+# gh-dash — GitHub dashboard TUI (dlvhdr/gh-dash)
+# Managed by ~/dotfiles (bundles/gh-dash) · alias: ghd (parked)
+# Filters are GitHub search syntax; gh-dash adds `is:pr` itself.
+
+# ── PR sections ───────────────────────────────────────────────────────────────
+prSections:
+  # Oldest-updated first, so the longest-waiting sits on top.
+  - title: Needs My Review
+    filters: is:open review-requested:@me -author:@me sort:updated-asc
+
+  - title: My PRs
+    filters: is:open author:@me sort:updated-desc
+
+  # Every private repo I can access — without a scope this hits all of GitHub.
+  - title: Open PRs
+    filters: is:private is:open sort:updated-desc
+
+# ── Issue sections ────────────────────────────────────────────────────────────
+issuesSections:
+  - title: My Issues
+    filters: is:open author:@me
+
+  - title: Assigned
+    filters: is:open assignee:@me
+
+  - title: Involved
+    filters: is:open involves:@me -author:@me
+
+# ── Custom keybindings ────────────────────────────────────────────────────────
+# Commands run via `$SHELL -c`; gh-dash suspends until they exit.
+# Templates: {{.RepoName}} {{.PrNumber}} {{.HeadRefName}} {{.BaseRefName}} {{.Author}}
+keybindings:
+  universal: []
+  issues: []
+  branches: []
+
+  prs:
+    # Review in tuicr, in place. `q` returns to gh-dash.
+    - key: enter
+      name: code review
+      command: tuicr pr "{{.RepoName}}#{{.PrNumber}}"
+
+    # Same, but in a new herdr tab named PR-<n>.
+    - key: shift+enter
+      name: code review in tab
+      command: >
+        pane=$(herdr tab create --label "PR-{{.PrNumber}}" --focus | jq -r .result.root_pane.pane_id) &&
+        herdr pane run "$pane" tuicr pr "{{.RepoName}}#{{.PrNumber}}"
+
+# ── Defaults ──────────────────────────────────────────────────────────────────
+defaults:
+  view: prs
+  prsLimit: 20
+  issuesLimit: 20
+  prApproveComment: LGTM
+  refetchIntervalMinutes: 30
+
+  preview:
+    open: true
+    width: 50
+
+  # Columns are visible unless `hidden: true`.
+  layout:
+    prs:
+      updatedAt: { width: 5 }
+      createdAt: { width: 5 }
+      repo: { width: 20 }
+      author: { width: 15 }
+      authorIcon: { hidden: false }
+      assignees: { width: 20, hidden: true }
+      base: { width: 20, hidden: false }
+      lines: { width: 15 }
+
+    issues:
+      updatedAt: { width: 5 }
+      createdAt: { width: 5 }
+      repo: { width: 15 }
+      creator: { width: 10 }
+      creatorIcon: { hidden: false }
+      assignees: { width: 20, hidden: true }
+
+# ── Behaviour ─────────────────────────────────────────────────────────────────
+# Prepend `repo:<current>` to every section when launched inside a repo.
+smartFilteringAtLaunch: true
+confirmQuit: false
+showAuthorIcons: true
+
+# Pager for the built-in diff view (`d`).
+pager:
+  diff: "diffnav"
+
+# owner/repo -> local checkout, for the `c` key and {{.RepoPath}}. Unused.
+repoPaths: {}
+
+# Refresh cadence for the repo/branches view.
+repo:
+  branchesRefetchIntervalSeconds: 30
+  prsRefetchIntervalSeconds: 60
+
+# ── Theme: terminal colors ────────────────────────────────────────────────────
+# ANSI color numbers (0 background, 1-6 red..cyan, 7/15 text, 8 muted), so gh-dash
+# follows the terminal (Omarchy) theme.
+theme:
+  ui:
+    sectionsShowCount: true
+    table:
+      showSeparator: true
+      compact: false
+
+  colors:
+    text:
+      primary: "15"
+      secondary: "5"
+      inverted: "0"
+      faint: "7"
+      warning: "3"
+      success: "2"
+      error: "1"
+    background:
+      selected: "8"
+    border:
+      primary: "5"
+      secondary: "8"
+      faint: "8"
