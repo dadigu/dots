@@ -169,6 +169,10 @@ directories first; `g q` goes to `~/dotfiles`. No theme file, so yazi's default 
 terminal's colors and follows Omarchy. Installs the preview helpers (ffmpeg, 7zip, poppler, resvg,
 imagemagick). Only `yazi.toml` and `keymap.toml` are tracked (`NOFOLD`, for `ya pkg`).
 
+### bat
+One line of config, `--theme=ansi`: bat uses the terminal's palette, so it follows the theme on
+every OS (Omarchy also sets `BAT_THEME=ansi`). delta, fzf/superfile previews and man pages use it.
+
 ### gh-dash
 [gh-dash](https://github.com/dlvhdr/gh-dash) GitHub dashboard (`gh dash`, a gh extension; also
 lazygit's `Ctrl+g` → `l`). Sections: needs my review, my PRs, open PRs, and my / assigned /
