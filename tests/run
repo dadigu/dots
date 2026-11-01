@@ -100,7 +100,7 @@ make_stubs() { # $1 = dir, $2 = log
   local c
   for c in brew defaults killall open pgrep aerospace chsh sudo herdr gh nvim mise bun make npm \
            ghostty sketchybar xcode-select omarchy omarchy-theme-refresh omarchy-cmd-default-browser hyprctl \
-           systemctl xdg-settings fc-cache; do
+           systemctl xdg-settings fc-cache yay paru; do
     cat >"$1/$c" <<EOF
 #!/bin/bash
 echo "$c \$*" >>"$2"
@@ -136,6 +136,8 @@ simulate() { # $1 = os
   untracked >"$WORK/untracked-before"
   local -a bundles; mapfile -t bundles < <(bundles_for "$os")
   local -a env=(env -i HOME="$home" USER="${USER:-runner}" TERM=xterm-256color PATH="$stubs:/usr/bin:/bin" DOTS_OS="$os" CI=1)
+  # Packages are stubbed, so zsh's plugins only exist if this host has them (an Arch machine)
+  [[ -d /usr/share/zsh/plugins/zsh-autosuggestions ]] || env+=(DOTS_SKIP_ZSH_CHECK=1)
 
   if "${env[@]}" "$ROOT/dots" setup </dev/null >"$WORK/setup-$os.log" 2>&1; then
     pass "dots setup"

@@ -14,8 +14,10 @@
 # bash before 4.4 treats expanding an empty array ("${DEPENDS[@]}") as an unbound variable.
 set -Eeo pipefail
 # Say what failed instead of exiting silently (-E makes this fire in functions/subshells).
-trap 'rc=$?; [[ "$BASH_COMMAND" == "("* || "$BASH_COMMAND" == *"/dots\" install"* ]] || printf "%serror:%s command failed (exit %s): %s\n" "${c_red:-}" "${c_off:-}" "$rc" "$BASH_COMMAND" >&2' ERR
+# (bash 3.2 reports the trap itself as $BASH_COMMAND, so only name the command on bash 4+)
+trap 'rc=$? cmd=$BASH_COMMAND; ((BASH_VERSINFO[0] >= 4)) || cmd=""; [[ "$cmd" == "("* || "$cmd" == *"/dots\" install"* ]] || printf "%serror:%s command failed (exit %s)%s\n" "${c_red:-}" "${c_off:-}" "$rc" "${cmd:+: $cmd}" >&2' ERR
 shopt -s dotglob nullglob
+TILDE="~"   # for ${path/#$HOME/$TILDE}: a literal \~ there keeps the backslash on bash 3.2
 
 DOT_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 BUNDLES_DIR="$DOT_ROOT/bundles"
@@ -153,7 +155,7 @@ backup_path() { # $1 = absolute target
   mkdir -p "$(dirname "$dest")"
   run mv "$1" "$dest"
   [[ -n "$SUDO" ]] && sudo chown -R "$(id -u):$(id -g)" "$dest" 2>/dev/null || true
-  warn "backed up ${1/#$HOME/\~} → ${dest/#$HOME/\~}"
+  warn "backed up ${1/#$HOME/$TILDE} → ${dest/#$HOME/$TILDE}"
 }
 
 # Turn a folded dir symlink back into a real dir of per-child links.
@@ -177,20 +179,20 @@ link_tree() { # $1 = source root, $2 = target root, $3 = fold(1/0), $4 = relativ
       unfold "$dst"
     else
       backup_path "$dst"
-      run ln -s "$src" "$dst"; ok "linked ${dst/#$HOME/\~}"; return 0
+      run ln -s "$src" "$dst"; ok "linked ${dst/#$HOME/$TILDE}"; return 0
     fi
   elif [[ ! -e "$dst" ]]; then
     run mkdir -p "$(dirname "$dst")"
     if [[ -d "$src" ]] && { [[ "$3" == 0 ]] || in_nofold "$rel"; }; then
       run mkdir -p "$dst"
     else
-      run ln -s "$src" "$dst"; ok "linked ${dst/#$HOME/\~}"; return 0
+      run ln -s "$src" "$dst"; ok "linked ${dst/#$HOME/$TILDE}"; return 0
     fi
   elif [[ -d "$src" && -d "$dst" ]] && ! in_replace "$rel"; then
     : # real dir: merge below
   else
     backup_path "$dst"
-    run ln -s "$src" "$dst"; ok "linked ${dst/#$HOME/\~}"; return 0
+    run ln -s "$src" "$dst"; ok "linked ${dst/#$HOME/$TILDE}"; return 0
   fi
 
   local child
@@ -201,7 +203,7 @@ unlink_tree() { # $1 = source root, $2 = target root, $3 = relative path
   local src="$1/$3" dst="$2/$3"
   dst="${dst//\/\//\/}"
   if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
-    run rm "$dst"; ok "unlinked ${dst/#$HOME/\~}"
+    run rm "$dst"; ok "unlinked ${dst/#$HOME/$TILDE}"
   elif [[ -d "$src" && -d "$dst" && ! -L "$dst" ]]; then
     local child
     for child in "$src"/*; do unlink_tree "$1" "$2" "${3:+$3/}$(basename "$child")"; done
@@ -248,7 +250,7 @@ check_links() { # prints problems, returns 1 if any; call after load_bundle
     if [[ -d "$s" && -d "$d" && ! -L "$d" ]]; then
       local c; for c in "$s"/*; do check_one "$1" "$2" "${3:+$3/}$(basename "$c")"; done; return 0
     fi
-    warn "not linked: ${d/#$HOME/\~}"; bad=1
+    warn "not linked: ${d/#$HOME/$TILDE}"; bad=1
   }
   while IFS='|' read -r src dst fold sudo; do
     local child; for child in "$src"/*; do check_one "$src" "$dst" "$(basename "$child")"; done
@@ -392,7 +394,7 @@ cmd_remove() {
       unlink_bundle
     )
     mark_removed "$b"
-    info "packages were left installed; backups (if any) are in ${BACKUP_DIR/#$HOME/\~}"
+    info "packages were left installed; backups (if any) are in ${BACKUP_DIR/#$HOME/$TILDE}"
     printf '%s✓ %s removed%s\n\n' "$c_green" "$b" "$c_off"
   done
 }
@@ -429,7 +431,7 @@ cmd_setup() {
 
 cmd_help() {
   cat <<EOF
-${c_bold}dots${c_off}: bundle-based dotfiles (repo: ${DOT_ROOT/#$HOME/\~}, os: $DOT_OS)
+${c_bold}dots${c_off}: bundle-based dotfiles (repo: ${DOT_ROOT/#$HOME/$TILDE}, os: $DOT_OS)
 
   dots setup                 prepare a fresh machine (macOS: Command Line Tools, Homebrew)
   dots list                  show bundles (● = installed)

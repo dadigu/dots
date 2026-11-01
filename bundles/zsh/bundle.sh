@@ -11,6 +11,16 @@ PACKAGES_BREW=(zsh-autosuggestions zsh-syntax-highlighting zsh-completions zsh-v
 on_install() {
   local zsh_bin; zsh_bin="$(command -v zsh)"
 
+  # Homebrew's share dirs are group-writable, so compinit rejects them as insecure and asks on
+  # every shell. Homebrew's own fix (brew info zsh-completions):
+  if [[ "$DOT_OS" == macos ]] && command -v brew >/dev/null; then
+    local share; share="$(brew --prefix)/share"
+    chmod go-w "$share" && chmod -R go-w "$share/zsh" 2>/dev/null || true
+  fi
+
+  # Tests on machines without the plugins installed (stubbed packages) skip the startup check
+  if [[ -n "${DOTS_SKIP_ZSH_CHECK:-}" ]]; then info "skipping the zsh startup check"; return 0; fi
+
   # Smoke test before making it the login shell: an interactive zsh must start cleanly.
   local out
   out="$(TERM=xterm-256color "$zsh_bin" -i -c 'print -r -- __zsh_ok__' 2>&1 </dev/null)" || true
