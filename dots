@@ -295,6 +295,13 @@ EOF
   ok "added drop-in loader to ~/.config/hypr/hyprland.lua (backup: hyprland.lua.bak.$RUN_ID)"
 }
 
+# Install tools with mise (global) and put mise's shims on PATH for the rest of this run, so a
+# hook can use the tool right away (shells only see them once mise is activated).
+mise_install() { # $@ = tool[@version]...
+  mise use -g "$@"
+  eval "$(mise activate bash --shims)"
+}
+
 hypr_reload() {
   command -v hyprctl >/dev/null && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] || return 0
   hyprctl reload >/dev/null

@@ -24,7 +24,7 @@ on_install() {
   # sessionizer runs on bun
   if ! command -v bun >/dev/null; then
     if command -v mise >/dev/null; then
-      step "Installing bun (mise)"; mise use -g bun@latest
+      step "Installing bun (mise)"; mise_install bun@latest
     elif command -v brew >/dev/null; then
       step "Installing bun (brew)"; brew install oven-sh/bun/bun
     else

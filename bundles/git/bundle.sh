@@ -12,7 +12,7 @@ NOFOLD=(.config/git)             # git-identity writes identities/ and identity 
 on_install() {
   # GitHub CLI
   if ! command -v gh >/dev/null; then
-    if command -v mise >/dev/null; then mise use -g gh@latest
+    if command -v mise >/dev/null; then mise_install gh@latest
     else warn "gh not found; install it to use GitHub features"; fi
   fi
 
