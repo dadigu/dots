@@ -143,8 +143,8 @@ rewrites it); the bundle only adds `dots.json` to its `imports` and sets the the
 Personal Hyprland tweaks on top of Omarchy's defaults, in one drop-in (`dot.d/hypr.lua`):
 - **Super+H/J/K/L** focus, **Super+Shift+H/J/K/L** swap (Omarchy's arrow bindings still work).
 - **Super+Y** toggles the workspace between dwindle (splits) and **monocle** (one full-size
-  window at a time, like yabai's stack); **Super+N/P** cycles windows, which in monocle brings
-  the next one to the front. `hypr-layout-toggle` is Omarchy's dwindle/scrolling toggle with
+  window at a time, like yabai's stack); **Super+N/P** cycles windows (`hypr-cycle`: monocle's
+  own cyclenext/cycleprev in monocle, focus next/previous elsewhere). `hypr-layout-toggle` is Omarchy's dwindle/scrolling toggle with
   monocle instead; the choice per workspace is restored on reload.
 - Moved to make room: toggle split → **Super+R**,
   keybindings cheat sheet → **Super+Alt+K** (was Omarchy's tmux cheat sheet),

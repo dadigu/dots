@@ -1,0 +1,14 @@
+#!/bin/bash
+# Super+N/P: next/previous window. Monocle needs its own layout message to bring the next
+# window to the front; other layouts just move focus.
+# Usage: hypr-cycle next|prev
+set -euo pipefail
+
+dir="${1:-next}"
+if [[ "$(hyprctl activeworkspace -j | jq -r '.tiledLayout')" == monocle ]]; then
+  hyprctl dispatch "hl.dsp.layout(\"cycle${dir}\")" >/dev/null
+elif [[ "$dir" == prev ]]; then
+  hyprctl dispatch 'hl.dsp.window.cycle_next({ next = false })' >/dev/null
+else
+  hyprctl dispatch 'hl.dsp.window.cycle_next()' >/dev/null
+fi

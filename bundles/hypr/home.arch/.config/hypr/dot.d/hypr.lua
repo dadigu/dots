@@ -27,5 +27,5 @@ o.bind("SUPER + SHIFT + K", "Swap window up", hl.dsp.window.swap({ direction = "
 o.bind("SUPER + SHIFT + L", "Swap window to the right", hl.dsp.window.swap({ direction = "r" }))
 
 -- Cycle windows on the workspace; in monocle this brings the next window to the front
-o.bind("SUPER + N", "Focus on next window", hl.dsp.window.cycle_next())
-o.bind("SUPER + P", "Focus on previous window", hl.dsp.window.cycle_next({ next = false }))
+o.bind("SUPER + N", "Focus on next window", "hypr-cycle next")
+o.bind("SUPER + P", "Focus on previous window", "hypr-cycle prev")
