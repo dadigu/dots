@@ -126,9 +126,18 @@ custom commands:
 
 ### vicinae
 [Vicinae](https://docs.vicinae.com) (Raycast-like launcher) on **Super+Space**; the Omarchy menu
-moves to **Super+Alt+Space** (replacing Omarchy's apps menu there). Runs as the packaged
-`vicinae.service` user unit. Settings: `Ctrl+,` in the launcher (`~/.config/vicinae/settings.json`,
-written by the GUI, not tracked).
+moves to **Super+Alt+Space** (replacing Omarchy's apps menu there). **Alt+`** (the key below
+Escape) opens clipboard history. Runs as the packaged `vicinae.service` user unit.
+
+Made to look like part of Omarchy:
+- **Theme:** `~/.config/omarchy/themed/vicinae.toml.tpl` is an Omarchy theme template, rendered
+  from the current theme's colors on every `omarchy theme set`. Vicinae's `omarchy` theme links to
+  the result, and a `theme-set` hook restarts Vicinae to load it.
+- **Font:** `monospace`, which follows `omarchy font set` (a `font-set` hook restarts Vicinae).
+- **Shape:** square corners and a 2px accent border, like the Omarchy menu (`dots.json`).
+
+`~/.config/vicinae/settings.json` stays Vicinae's own file (its settings window, `Ctrl+,`,
+rewrites it); the bundle only adds `dots.json` to its `imports` and sets the theme name.
 
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):

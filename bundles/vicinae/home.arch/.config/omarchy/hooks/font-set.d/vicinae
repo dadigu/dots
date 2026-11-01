@@ -1,0 +1,2 @@
+# Restart Vicinae so `monospace` resolves to the new Omarchy font (bundles/vicinae)
+systemctl --user try-restart vicinae.service

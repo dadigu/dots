@@ -1,0 +1,2 @@
+# Restart Vicinae so it loads the freshly rendered Omarchy theme (bundles/vicinae)
+systemctl --user try-restart vicinae.service

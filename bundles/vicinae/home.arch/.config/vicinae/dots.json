@@ -1,0 +1,7 @@
+{
+  "font": { "normal": { "family": "monospace" } },
+  "launcher_window": {
+    "rounding": 0,
+    "client_side_decorations": { "border_width": 2 }
+  }
+}
