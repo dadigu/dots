@@ -1,0 +1,198 @@
+# AeroSpace config, managed by ~/dotfiles (bundles/aerospace).
+# Docs: https://nikitabobko.github.io/AeroSpace/guide · commands: https://nikitabobko.github.io/AeroSpace/commands
+#
+# Mirrors Hyprland on Omarchy (hypr bundle + Omarchy defaults), Left Alt instead of Super:
+#   alt-h/j/k/l            focus                 alt-shift-h/j/k/l     move window
+#   alt-1..9               workspace             alt-shift-1..9        move window there (and follow)
+#   alt-tab / shift-tab    next / prev workspace alt-ctrl-tab          former workspace
+#   alt-n / alt-p          next / prev window    alt-y                 tiles <-> accordion (≈ monocle)
+#   alt-r                  toggle split          alt-m                 fill the workspace (full width)
+#   alt-f                  native fullscreen     alt-t                 float / tile
+#   alt-w                  close window          alt-arrows            resize (50px)
+#   alt-minus / alt-equal  shrink / grow         alt-shift-ctrl-arrows move workspace to monitor
+#   alt-enter              terminal              alt-shift-<letter>    apps, same letters as Omarchy
+#   alt-shift-semicolon    service mode (reload, reset layout, join windows)
+
+start-at-login = true
+after-login-command = []
+after-startup-command = [
+  'exec-and-forget borders active_color=0xff8aadf4 inactive_color=0x00494d64 width=4.0',
+  'exec-and-forget sketchybar --reload',
+]
+
+# Tell sketchybar which workspace is focused (items/aerospace.lua)
+exec-on-workspace-change = ['/bin/bash', '-c',
+  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
+]
+
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+accordion-padding = 0
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+automatically-unhide-macos-hidden-apps = false
+
+[gaps]
+inner.horizontal = 6
+inner.vertical   = 6
+outer.top        = 38   # room for sketchybar
+outer.bottom     = 3
+outer.left       = 3
+outer.right      = 3
+
+[key-mapping]
+preset = 'qwerty'
+
+[mode.main.binding]
+# Focus and move (Super+hjkl / Super+Shift+hjkl)
+alt-h = 'focus left  --boundaries all-monitors-outer-frame'
+alt-j = 'focus down  --boundaries all-monitors-outer-frame'
+alt-k = 'focus up    --boundaries all-monitors-outer-frame'
+alt-l = 'focus right --boundaries all-monitors-outer-frame'
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+# Next / previous window on the workspace (Super+N/P); cycles the accordion like monocle
+alt-n = 'focus --boundaries-action wrap-around-the-workspace dfs-next'
+alt-p = 'focus --boundaries-action wrap-around-the-workspace dfs-prev'
+
+# Layout (Super+Y, Super+R, Super+M, Super+F, Super+T, Super+W)
+alt-y = 'layout tiles accordion'
+alt-r = 'layout horizontal vertical'
+alt-m = 'fullscreen'
+alt-f = 'macos-native-fullscreen'
+alt-t = 'layout floating tiling'
+alt-w = 'close'
+
+# Resize (Super+arrows, Super+minus/equal)
+alt-left  = 'resize width -50'
+alt-right = 'resize width +50'
+alt-up    = 'resize height -50'
+alt-down  = 'resize height +50'
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+# Workspaces (Super+1..9, Super+Shift+1..9, Super+Tab, Super+Shift+Tab, Super+Ctrl+Tab)
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+alt-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+alt-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+alt-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+alt-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+alt-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
+alt-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+alt-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+alt-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
+alt-tab       = 'workspace --wrap-around next'
+alt-shift-tab = 'workspace --wrap-around prev'
+alt-ctrl-tab  = 'workspace-back-and-forth'
+
+# Monitors (Super+Shift+Alt+arrows moves the workspace; Ctrl+Alt+Tab focuses the next monitor)
+alt-shift-ctrl-left  = 'move-workspace-to-monitor --wrap-around prev'
+alt-shift-ctrl-right = 'move-workspace-to-monitor --wrap-around next'
+ctrl-alt-tab         = 'focus-monitor --wrap-around next'
+
+# Apps (Super+Return, Super+Shift+<letter>)
+alt-enter       = 'exec-and-forget open -na Ghostty'
+alt-shift-b     = 'exec-and-forget open -a Vivaldi'
+alt-shift-c     = 'exec-and-forget open -a Calendar'
+alt-shift-f     = 'exec-and-forget open -a Finder'
+alt-shift-m     = 'exec-and-forget open -a Spotify'
+alt-shift-o     = 'exec-and-forget open -a Obsidian'
+alt-shift-g     = 'exec-and-forget open -a Ferdium'
+alt-shift-slash = 'exec-and-forget open -a 1Password'
+alt-shift-v     = 'exec-and-forget open -a "Visual Studio Code"'
+
+alt-shift-semicolon = 'mode service'
+
+[mode.service.binding]
+esc       = ['reload-config', 'mode main']
+r         = ['flatten-workspace-tree', 'mode main']   # reset the layout
+f         = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+alt-shift-h = ['join-with left',  'mode main']
+alt-shift-j = ['join-with down',  'mode main']
+alt-shift-k = ['join-with up',    'mode main']
+alt-shift-l = ['join-with right', 'mode main']
+
+# Workspaces per monitor; keep in sync with items/aerospace.lua in the sketchybar bundle.
+# Monitor names: `aerospace list-monitors`. Unknown names fall back to the next pattern.
+[workspace-to-monitor-force-assignment]
+1 = ['main']
+2 = ['main']
+3 = ['LF27T35 (2)', 'secondary']
+4 = ['LF27T35 (2)', 'secondary']
+5 = ['LF27T35 (1)', 'secondary']
+6 = ['LF27T35 (1)', 'secondary']
+
+# Apps that float instead of tiling
+[[on-window-detected]]
+if.app-id = 'com.apple.iCal'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.MobileSMS'   # Messages
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Outlook'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.weather'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'   # System Settings
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.raycast.macos'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.1password.1password'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'fyi.lunar.Lunar'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'net.pornel.ImageOptim'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'net.freemacsoft.AppCleaner'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Karabiner-Elements'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Leader Key'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Logi'   # Logi Options+ etc.
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'pl.maketheweb.cleanshotx'
+run = ['layout floating']
