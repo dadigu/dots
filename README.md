@@ -169,6 +169,12 @@ directories first; `g q` goes to `~/dotfiles`. No theme file, so yazi's default 
 terminal's colors and follows Omarchy. Installs the preview helpers (ffmpeg, 7zip, poppler, resvg,
 imagemagick). Only `yazi.toml` and `keymap.toml` are tracked (`NOFOLD`, for `ya pkg`).
 
+### vivaldi
+Vivaldi as the default browser (links and Omarchy's web apps open in it), with proprietary codecs.
+`~/.config/vivaldi-stable.conf` holds launch flags (native Wayland, gnome-libsecret passwords),
+the same as Omarchy's `chromium-flags.conf`. Vivaldi's own settings aren't tracked; sign in to
+Vivaldi Sync instead. Omarchy's theme colors only apply to Chromium/Chrome/Brave/Edge.
+
 ### surfingkeys
 Config for the [Surfingkeys](https://github.com/brookhong/Surfingkeys) extension, linked to
 `~/.config/surfingkeys/config.js`. The extension loads it straight from there, once per browser:
