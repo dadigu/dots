@@ -102,6 +102,12 @@ herdr config (prefix `Ctrl+Space`, herdr's default bindings plus a few overrides
 reviewr (`prefix+i`). Only `config.toml` is linked; plugins live in `~/.config/herdr/plugins`.
 Help with all bindings: `prefix+?`.
 
+### ghostty
+Ghostty as the default terminal and CaskaydiaCove Nerd Font Mono as the system monospace font
+(set with `omarchy font set`). On Omarchy, `~/.config/ghostty/config` stays Omarchy's file (theme,
+font, size, which Omarchy's commands edit in place); our settings are in `dots.conf`, included
+from it. On macOS the bundle provides the whole config (`home.macos/`).
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**
