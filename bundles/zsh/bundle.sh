@@ -13,7 +13,9 @@ on_install() {
 
   # Smoke test before making it the login shell: an interactive zsh must start cleanly.
   local out
-  out="$("$zsh_bin" -i -c 'print -r -- __zsh_ok__' 2>&1 </dev/null)" || true
+  out="$(TERM=xterm-256color "$zsh_bin" -i -c 'print -r -- __zsh_ok__' 2>&1 </dev/null)" || true
+  # Without a terminal (CI, `dots install </dev/null`) zsh can't enable the line editor; not an error
+  out="$(grep -v "can't change option: zle" <<<"$out" || true)"
   if [[ "$out" != *__zsh_ok__* || "$(grep -v __zsh_ok__ <<<"$out")" == *[![:space:]]* ]]; then
     warn "zsh printed errors on startup; not changing login shell:"
     printf '%s\n' "$out" >&2
@@ -22,7 +24,7 @@ on_install() {
   ok "interactive zsh starts cleanly"
 
   local current
-  current="$(getent passwd "$USER" 2>/dev/null | cut -d: -f7 || dscl . -read "$HOME" UserShell 2>/dev/null | awk '{print $2}')"
+  current="$(getent passwd "$USER" 2>/dev/null | cut -d: -f7 || dscl . -read "/Users/$USER" UserShell 2>/dev/null | awk '{print $2}')"
   if [[ "$current" == "$zsh_bin" ]]; then
     ok "login shell is already zsh"
   else
