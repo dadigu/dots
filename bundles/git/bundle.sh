@@ -1,0 +1,44 @@
+# git: global git config, delta pager, per-folder identities, GitHub CLI
+#
+# Identities (name/email) are never stored in this repo. `git-identity` writes
+# them to ~/.config/git/identity (+ identities/), which the tracked config includes.
+
+DESCRIPTION="git config, delta pager, per-folder identities (git-identity), GitHub CLI"
+OS=(arch macos)
+PACKAGES_ARCH=(git git-delta)        # gh comes from mise on Omarchy
+PACKAGES_BREW=(git git-delta gh)
+
+on_install() {
+  # GitHub CLI
+  if ! command -v gh >/dev/null; then
+    if command -v mise >/dev/null; then mise use -g gh@latest
+    else warn "gh not found; install it to use GitHub features"; fi
+  fi
+
+  # Identity: run the wizard on first install, pre-filled from any config we replaced
+  if [[ ! -f "$HOME/.config/git/identity" ]]; then
+    local old="$BACKUP_DIR/$RUN_ID$HOME/.config/git/config"
+    local name="" email=""
+    if [[ -f "$old" ]]; then
+      name="$(git config -f "$old" user.name || true)"
+      email="$(git config -f "$old" user.email || true)"
+    fi
+    GIT_IDENTITY_DEFAULT_NAME="$name" GIT_IDENTITY_DEFAULT_EMAIL="$email" \
+      "$HOME/.local/bin/git-identity" setup
+  else
+    ok "git identities already configured (git-identity list)"
+  fi
+
+  # GitHub login
+  if command -v gh >/dev/null; then
+    if gh auth status >/dev/null 2>&1; then
+      ok "gh already logged in"
+    else
+      local ans; read -rp "    Log in to GitHub with gh now? [Y/n] " ans
+      if [[ "${ans:-Y}" =~ ^[Yy]$ ]]; then gh auth login --git-protocol https; fi
+    fi
+    # The tracked config already routes GitHub HTTPS auth through gh.
+    # Don't run `gh auth setup-git`: it writes a version-pinned path into the tracked config.
+  fi
+  return 0
+}

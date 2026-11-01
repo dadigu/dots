@@ -60,6 +60,20 @@ hook helper (`ensure_hypr_dropins`) adds a small loader block to
 
 ## Bundles
 
+### git
+Global git config, delta as pager, and the GitHub CLI (`gh auth login` + `gh auth setup-git`).
+The tracked config contains **no names or emails**. Identities are local, managed by `git-identity`:
+
+```bash
+git-identity              # list identities
+git-identity setup        # wizard: default + any number of folders
+git-identity add ~/Work/acme   # every repo under ~/Work/acme/ uses this identity
+git-identity which        # identity in effect here
+```
+
+They're stored in `~/.config/git/identities/` and `~/.config/git/identity` (generated and
+included by the config via `includeIf "gitdir:…"`).
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**

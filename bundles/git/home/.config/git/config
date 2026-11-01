@@ -1,0 +1,50 @@
+# Managed by ~/dotfiles (bundles/git)
+# Name/email are NOT set here. Run `git-identity` to manage them.
+
+[include]
+	path = ~/.config/git/identity    # default + per-folder identities (local, untracked)
+
+[alias]
+	co = checkout
+	br = branch
+	ci = commit
+	st = status
+[init]
+	defaultBranch = master
+[pull]
+	rebase = true            # Rebase (instead of merge) on pull
+[push]
+	autoSetupRemote = true   # Automatically set upstream branch on push
+[diff]
+	algorithm = histogram    # Clearer diffs on moved/edited lines
+	colorMoved = plain       # Highlight moved blocks in diffs
+	mnemonicPrefix = true    # More intuitive refs in diff output
+[merge]
+	conflictStyle = zdiff3   # Show the common ancestor in conflicts
+[commit]
+	verbose = true           # Include diff comment in commit message template
+[column]
+	ui = auto                # Output in columns when possible
+[branch]
+	sort = -committerdate    # Sort branches by most recent commit first
+[tag]
+	sort = -version:refname  # Sort version numbers as you would expect
+[rerere]
+	enabled = true           # Record and reuse conflict resolutions
+	autoupdate = true        # Apply stored conflict resolutions automatically
+
+# delta pager. Colors come from BAT_THEME (Omarchy sets it to "ansi", so it follows the theme)
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true          # n/N jump between files
+	line-numbers = true
+# GitHub HTTPS auth via the gh CLI (found on PATH, so it survives gh upgrades)
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
