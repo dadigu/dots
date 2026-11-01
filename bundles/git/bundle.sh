@@ -17,7 +17,9 @@ on_install() {
   fi
 
   # Identity: run the wizard on first install, pre-filled from any config we replaced
-  if [[ ! -f "$HOME/.config/git/identity" ]]; then
+  if [[ ! -f "$HOME/.config/git/identity" ]] && ! interactive; then
+    warn "no git identity yet; run: git-identity setup"
+  elif [[ ! -f "$HOME/.config/git/identity" ]]; then
     local old="$BACKUP_DIR/$RUN_ID$HOME/.config/git/config"
     local name="" email=""
     if [[ -f "$old" ]]; then
@@ -34,6 +36,8 @@ on_install() {
   if command -v gh >/dev/null; then
     if gh auth status >/dev/null 2>&1; then
       ok "gh already logged in"
+    elif ! interactive; then
+      warn "gh is not logged in; run: gh auth login --git-protocol https"
     else
       local ans; read -rp "    Log in to GitHub with gh now? [Y/n] " ans
       if [[ "${ans:-Y}" =~ ^[Yy]$ ]]; then gh auth login --git-protocol https; fi

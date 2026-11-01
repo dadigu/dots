@@ -56,6 +56,8 @@ DOT_OS="${DOTS_OS:-$(detect_os)}"   # DOTS_OS=macos: test the macOS trees elsewh
 export DOT_ROOT DOT_OS
 
 is_omarchy() { [[ "$DOT_OS" == arch && -d /usr/share/omarchy ]]; }
+# Can hooks ask questions? (a terminal, and not CI). Hooks skip prompts and say what to run instead.
+interactive() { [[ -t 0 && -z "${CI:-}" ]]; }
 
 # ── Bundle state ─────────────────────────────────────────────────────────────
 bundle_dir()    { echo "$BUNDLES_DIR/$1"; }

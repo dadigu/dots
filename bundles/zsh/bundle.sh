@@ -27,6 +27,8 @@ on_install() {
   current="$(getent passwd "$USER" 2>/dev/null | cut -d: -f7 || dscl . -read "/Users/$USER" UserShell 2>/dev/null | awk '{print $2}')"
   if [[ "$current" == "$zsh_bin" ]]; then
     ok "login shell is already zsh"
+  elif ! interactive; then
+    warn "login shell is $current; make it zsh with: chsh -s $zsh_bin"
   else
     grep -qxF "$zsh_bin" /etc/shells || echo "$zsh_bin" | sudo tee -a /etc/shells >/dev/null
     step "Changing login shell to $zsh_bin (asks for your password)"
