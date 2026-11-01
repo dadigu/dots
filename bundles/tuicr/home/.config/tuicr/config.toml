@@ -1,7 +1,7 @@
 # tuicr — code review TUI. Docs: https://github.com/agavra/tuicr/blob/main/docs/CONFIG.md
 # Managed by ~/dotfiles (bundles/tuicr).
 
-theme = "omarchy"                # rendered from the Omarchy theme (themes/omarchy.toml)
+theme = "dots"                   # Omarchy theme on Linux, Catppuccin Macchiato on macOS (themes/dots.toml)
 
 # --- diff view -------------------------------------------------------------
 diff_view = "side-by-side"

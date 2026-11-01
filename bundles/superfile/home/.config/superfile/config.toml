@@ -21,7 +21,7 @@ ignore_missing_fields = false
 file_panel_extra_columns = 0
 file_panel_name_percent = 50
 
-theme = "omarchy"                # dots: rendered from the Omarchy theme (theme/omarchy.toml)
+theme = "dots"                   # dots: Omarchy theme on Linux, Catppuccin Macchiato on macOS (theme/dots.toml)
 code_previewer = "bat"           # dots: bat follows the terminal theme (BAT_THEME=ansi)
 nerdfont = true
 show_select_icons = true

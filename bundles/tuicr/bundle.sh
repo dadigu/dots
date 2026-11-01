@@ -1,11 +1,12 @@
-# tuicr: code review TUI (local diffs and GitHub PRs, vim keys). Theme rendered from the
-# Omarchy theme (Omarchy theme template), linked as ~/.config/tuicr/themes/omarchy.toml.
+# tuicr: code review TUI (local diffs and GitHub PRs, vim keys). Theme "dots": on Omarchy it
+# links to the rendered Omarchy theme template; on macOS it's Catppuccin Macchiato (rendered
+# from the same template with tools/render-theme).
 
 DESCRIPTION="tuicr code review TUI, theme follows Omarchy"
-OS=(arch)                        # macOS: needs a theme fallback (no Omarchy template there)
+OS=(arch macos)
 PACKAGES_ARCH=(tuicr)
 PACKAGES_BREW=(tuicr)
-NOFOLD=(.config/tuicr)           # themes/omarchy.toml is a local link, not tracked
+NOFOLD=(.config/tuicr .config/tuicr/themes)   # the Omarchy theme link is local, not tracked
 
 TUICR_OMARCHY_THEME="$HOME/.local/state/omarchy/current/theme/tuicr.toml"
 
@@ -16,11 +17,13 @@ on_install() {
       omarchy-theme-refresh >/dev/null
     fi
     mkdir -p "$HOME/.config/tuicr/themes"
-    ln -sfn "$TUICR_OMARCHY_THEME" "$HOME/.config/tuicr/themes/omarchy.toml"
+    rm -f "$HOME/.config/tuicr/themes/omarchy.toml"   # old name
+    ln -sfn "$TUICR_OMARCHY_THEME" "$HOME/.config/tuicr/themes/dots.toml"
     ok "tuicr follows the Omarchy theme"
   fi
 }
 
 on_remove() {
-  rm -f "$HOME/.config/tuicr/themes/omarchy.toml"
+  [[ "$DOT_OS" == arch ]] && rm -f "$HOME/.config/tuicr/themes/dots.toml"
+  return 0
 }
