@@ -153,6 +153,15 @@ Personal Hyprland tweaks on top of Omarchy's defaults, in one drop-in (`dot.d/hy
   keybindings cheat sheet → **Super+Alt+K** (was Omarchy's tmux cheat sheet),
   full width (maximize) → **Super+M** (was Super+Alt+F). Pseudo window (Super+P) is dropped.
 
+### superfile
+[superfile](https://superfile.dev) file manager (`spf`). Theme from an Omarchy theme template
+(rendered on every theme change, like vicinae), transparent background, code previews through
+bat, image previews via the kitty protocol (Ghostty, herdr), nvim as editor, zoxide on `z`.
+Default hjkl hotkeys: `q` quits, **`Q` quits and cds the shell** to the last directory (the `spf`
+zsh wrapper in `aliases/superfile.zsh`). `n` opens a second file panel; Tab/`H`/`L` switch
+between file panels; `s`/`p`/`m` focus sidebar / process bar / metadata. Only `config.toml` is
+tracked; superfile writes `hotkeys.toml` and its themes next to it (`NOFOLD`).
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**
