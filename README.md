@@ -108,6 +108,10 @@ Ghostty as the default terminal and CaskaydiaCove Nerd Font Mono as the system m
 font, size, which Omarchy's commands edit in place); our settings are in `dots.conf`, included
 from it. On macOS the bundle provides the whole config (`home.macos/`).
 
+### starship
+Two-line prompt: path and git status, then `❯` (`N` in vi normal mode), with command duration
+on the right for anything over 3s. Uses named ANSI colors, so it follows the Omarchy theme.
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**
