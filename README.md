@@ -27,6 +27,19 @@ dots list
 
 Anything replaced during linking is moved to `~/.local/state/dots/backups/<timestamp>/`.
 
+## Tests
+
+```bash
+tests/run              # everything
+tests/run macos        # one group: syntax | themes | macos | arch | karabiner
+```
+
+No Mac or Omarchy needed: besides syntax checks, it installs every bundle into a sandbox home as
+macOS (`DOTS_OS=macos`, with Homebrew and other macOS commands stubbed) and as Arch, then checks
+that everything is linked, that no app-written file ends up in the repo, and that `dots remove`
+cleans up. GitHub Actions runs it on every push (`checks`), and does a real install on a macOS
+runner when `dots`, `bundles/` or `tests/` change (`macos`; also runnable by hand).
+
 ## Bundle layout
 
 ```
