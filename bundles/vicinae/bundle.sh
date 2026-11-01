@@ -15,6 +15,7 @@
 DESCRIPTION="Vicinae launcher (Super+Space), clipboard (Alt+\`), Omarchy theme + font"
 OS=(arch)
 PACKAGES_AUR=(vicinae-bin)
+NOFOLD=(.config/vicinae)         # settings.json is Vicinae's own (its GUI rewrites it)
 
 VICINAE_SETTINGS="$HOME/.config/vicinae/settings.json"
 OMARCHY_VICINAE_THEME="$HOME/.local/state/omarchy/current/theme/vicinae.toml"
