@@ -1,4 +1,4 @@
-# macOS Ghostty config, managed by ~/dotfiles (bundles/ghostty). Not yet tested on the Mac.
+# macOS Ghostty config, managed by dots (bundles/ghostty). Not yet tested on the Mac.
 # Shared settings live in dots.conf (included at the bottom).
 # ghostty +show-config --default --docs
 # reload config: cmd+shift+,

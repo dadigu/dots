@@ -1,5 +1,5 @@
 # tuicr theme rendered by Omarchy from the current theme's colors.toml on every
-# `omarchy theme set` (template from ~/dotfiles, bundles/tuicr).
+# `omarchy theme set` (template from dots: bundles/tuicr).
 # Linked as ~/.config/tuicr/themes/omarchy.toml. Syntax colors: tuicr's bundled dark/light.
 panel_bg = "{{ background }}"
 bg_highlight = "{{ mix background foreground 10% }}"

@@ -1,4 +1,4 @@
--- hypr bundle (~/dotfiles/bundles/hypr): tweaks on top of Omarchy's bindings.
+-- hypr bundle (dots: bundles/hypr): tweaks on top of Omarchy's bindings.
 -- See all bindings: Super+Alt+K (moved from Super+K).
 
 -- Free up Super+J/K/L, Super+Alt+K (Omarchy's tmux cheat sheet, unused here), Super+Alt+F and Super+P (pseudo window)

@@ -1,6 +1,6 @@
 # sketchybar: macOS status bar (SbarLua config) with AeroSpace workspaces, calendar, battery,
 # wifi, volume, docker and GitHub/Linear/Ferdium/brew notification widgets.
-# API keys for the widgets come from ~/dotfiles/.env (gitignored), e.g. LINEAR_API_KEY=...
+# API keys for the widgets come from .env in the repo (gitignored), e.g. LINEAR_API_KEY=...
 
 DESCRIPTION="sketchybar status bar with AeroSpace workspaces and notification widgets"
 OS=(macos)

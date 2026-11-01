@@ -1,11 +1,16 @@
-# Managed by ~/dotfiles (bundles/zsh). Read by every zsh, interactive or not.
+# Managed by dots (bundles/zsh). Read by every zsh, interactive or not.
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_STATE_HOME="$HOME/.local/state"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
-export DOTFILES_PATH="$HOME/dotfiles"
+# Where this repo lives: wherever `dots` linked itself from (clone it anywhere)
+if [[ -L $HOME/.local/bin/dots ]]; then
+  export DOTFILES_PATH="${$(readlink $HOME/.local/bin/dots):h}"
+else
+  export DOTFILES_PATH="$HOME/dots"
+fi
 
 export EDITOR="nvim"
 export VISUAL="nvim"

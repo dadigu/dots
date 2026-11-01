@@ -25,28 +25,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: dotfiles
+          path: dots
 
-      - name: Link the checkout to ~/dotfiles
-        run: ln -sfn "$GITHUB_WORKSPACE/dotfiles" "$HOME/dotfiles"
+      - name: Link the checkout to ~/dots
+        run: ln -sfn "$GITHUB_WORKSPACE/dots" "$HOME/dots"
 
       # Everything below runs with macOS's own /bin/bash (3.2), like on a fresh Mac
       - name: dots setup
-        run: /bin/bash --version | head -1 && /bin/bash ~/dotfiles/dots setup </dev/null
+        run: /bin/bash --version | head -1 && /bin/bash ~/dots/dots setup </dev/null
 
       # GUI apps that need permissions (AeroSpace, sketchybar, Karabiner, Vivaldi) are only
       # linked below; everything else is installed for real.
       - name: dots install
         run: |
-          /bin/bash ~/dotfiles/dots install zsh git bat starship lazygit yazi superfile tuicr gh-dash \
+          /bin/bash ~/dots/dots install zsh git bat starship lazygit yazi superfile tuicr gh-dash \
             herdr nvim ghostty surfingkeys macos </dev/null
 
       - name: dots link (GUI bundles)
-        run: /bin/bash ~/dotfiles/dots link aerospace sketchybar keyboard vivaldi
+        run: /bin/bash ~/dots/dots link aerospace sketchybar keyboard vivaldi
 
       - name: dots status
         run: |
-          /bin/bash ~/dotfiles/dots status 2>&1 | tee status.txt
+          /bin/bash ~/dots/dots status 2>&1 | tee status.txt
           ! grep -q '!' status.txt
 
       - name: Interactive zsh starts cleanly

@@ -1,4 +1,4 @@
-# lazygit config, managed by ~/dotfiles (bundles/lazygit).
+# lazygit config, managed by dots (bundles/lazygit).
 # Reference: /usr/share/doc/lazygit/Config.md (or `lazygit --help`).
 gui:
   # Named ANSI colors only, so lazygit follows the terminal (Omarchy) theme.

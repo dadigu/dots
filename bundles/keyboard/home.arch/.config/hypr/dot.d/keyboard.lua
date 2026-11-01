@@ -1,4 +1,4 @@
--- Managed by ~/dotfiles (bundles/keyboard).
+-- Managed by dots (bundles/keyboard).
 -- keyd turns Caps Lock into Escape, so Omarchy's Compose key (default:
 -- compose:caps) moves to Right Alt. Compose + ' + a = á, Compose + d + - = ð, etc.
 -- Caps Lock itself stays on both Shifts (Omarchy default).

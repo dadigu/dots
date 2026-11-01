@@ -1,4 +1,4 @@
-# zsh config, managed by ~/dotfiles (bundles/zsh)
+# zsh config, managed by dots (bundles/zsh)
 #
 # Load order:
 #   os/<os>.zsh      paths, env, plugin locations (arch | macos)

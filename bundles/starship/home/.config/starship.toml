@@ -1,4 +1,4 @@
-# Starship prompt, managed by ~/dotfiles (bundles/starship).
+# Starship prompt, managed by dots (bundles/starship).
 # Colors are named ANSI colors, so the prompt follows the terminal / Omarchy theme.
 
 format = """

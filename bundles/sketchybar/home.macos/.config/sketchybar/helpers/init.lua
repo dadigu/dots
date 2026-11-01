@@ -7,8 +7,15 @@ package.cpath = package.cpath .. ";" .. os.getenv("HOME") .. "/.local/share/sket
 local config_dir = os.getenv("HOME") .. "/.config/sketchybar"
 package.cpath = package.cpath .. ";" .. config_dir .. "/helpers/?.so"
 
--- Source .env for API keys (LINEAR_API_KEY, ...): ~/dotfiles/.env, gitignored
-local env_file = os.getenv("HOME") .. "/dotfiles/.env"
+-- Source .env for API keys (LINEAR_API_KEY, ...) from the dots repo (gitignored). The repo is
+-- wherever ~/.local/bin/dots links to (sketchybar runs without the shell's DOTFILES_PATH).
+local function dots_root()
+  local p = io.popen('readlink "$HOME/.local/bin/dots" 2>/dev/null')
+  local target = p and p:read("*l") or ""
+  if p then p:close() end
+  return (target:match("^(.*)/dots$")) or (os.getenv("HOME") .. "/dots")
+end
+local env_file = dots_root() .. "/.env"
 local f = io.open(env_file, "r")
 if f then
   for line in f:lines() do

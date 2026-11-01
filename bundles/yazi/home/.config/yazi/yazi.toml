@@ -1,4 +1,4 @@
-# yazi config, managed by ~/dotfiles (bundles/yazi). Defaults: yazi --help / https://yazi-rs.github.io/docs/configuration/yazi
+# yazi config, managed by dots (bundles/yazi). Defaults: yazi --help / https://yazi-rs.github.io/docs/configuration/yazi
 [mgr]
 show_hidden = true
 linemode = "size"

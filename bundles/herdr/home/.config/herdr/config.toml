@@ -129,7 +129,7 @@ description = "reviewr: toggle review pane"
 [[keys.command]]
 key = "prefix+."
 type = "popup"
-command = "cd ~/dotfiles && nvim README.md -c 'Neotree show'"
+command = "cd \"${DOTFILES_PATH:-$(dots cd)}\" && nvim README.md -c 'Neotree show'"
 description = "dotfiles in nvim"
 width = "85%"
 height = "85%"

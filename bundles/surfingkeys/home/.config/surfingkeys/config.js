@@ -1,4 +1,4 @@
-// Surfingkeys config, managed by ~/dotfiles (bundles/surfingkeys).
+// Surfingkeys config, managed by dots (bundles/surfingkeys).
 // Loaded by the extension from file://~/.config/surfingkeys/config.js ("Load settings from").
 
 const {

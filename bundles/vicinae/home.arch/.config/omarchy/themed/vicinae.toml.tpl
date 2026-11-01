@@ -1,5 +1,5 @@
 # Vicinae theme rendered by Omarchy from the current theme's colors.toml on every
-# `omarchy theme set` (template from ~/dotfiles, bundles/vicinae). Styled after the
+# `omarchy theme set` (template from dots: bundles/vicinae). Styled after the
 # Omarchy menu: opaque background, accent border, subtly tinted selected row.
 # Linked as ~/.local/share/vicinae/themes/omarchy.toml.
 

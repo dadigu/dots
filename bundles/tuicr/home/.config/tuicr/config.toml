@@ -1,5 +1,5 @@
 # tuicr — code review TUI. Docs: https://github.com/agavra/tuicr/blob/main/docs/CONFIG.md
-# Managed by ~/dotfiles (bundles/tuicr).
+# Managed by dots (bundles/tuicr).
 
 theme = "dots"                   # Omarchy theme on Linux, Catppuccin Macchiato on macOS (themes/dots.toml)
 

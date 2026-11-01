@@ -1,4 +1,4 @@
--- vicinae bundle (~/dotfiles/bundles/vicinae)
+-- vicinae bundle (dots: bundles/vicinae)
 -- Super+Space: Vicinae launcher. Super+Alt+Space: Omarchy menu (was Super+Space;
 -- Omarchy's Super+Alt+Space apps menu is covered by Vicinae).
 hl.unbind("SUPER + SPACE")

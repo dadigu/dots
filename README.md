@@ -1,4 +1,4 @@
-# dotfiles
+# dots
 
 Bundle-based dotfiles for Omarchy / Arch Linux and macOS. Each app is an
 opt-in **bundle**: one command installs its packages, symlinks its config into
@@ -6,22 +6,24 @@ place, and runs any setup. Configs are symlinks, so this repo *is* the live
 config: edit here, changes apply immediately.
 
 Themes: on Omarchy, bundles follow the Omarchy theme; on macOS they default to Catppuccin
-Macchiato. Clone to `~/dotfiles` (a few configs point there).
+Macchiato. Clone it anywhere (`~/dots` below): `dots` links itself to `~/.local/bin/dots`, and
+everything that needs the repo's location reads it from that link (`dots cd`, or `$DOTFILES_PATH`
+in zsh). After moving the repo, run `<new path>/dots link` once.
 
 **Omarchy**
 
 ```bash
-git clone https://github.com/dadigu/dotfiles ~/dotfiles
-~/dotfiles/dots setup                    # nothing to do on Omarchy yet
-~/dotfiles/dots install keyboard git zsh # first run also links ~/.local/bin/dots
+git clone https://github.com/dadigu/dots ~/dots
+~/dots/dots setup                    # nothing to do on Omarchy yet
+~/dots/dots install keyboard git zsh # first run also links ~/.local/bin/dots
 ```
 
 **macOS** (`git` asks to install the Command Line Tools the first time)
 
 ```bash
-git clone https://github.com/dadigu/dotfiles ~/dotfiles
-~/dotfiles/dots setup                    # Command Line Tools + Homebrew
-~/dotfiles/dots install zsh git nvim
+git clone https://github.com/dadigu/dots ~/dots
+~/dots/dots setup                    # Command Line Tools + Homebrew
+~/dots/dots install zsh git nvim
 ```
 
 `dots` runs on the bash macOS ships (3.2), so nothing else is needed first.
@@ -194,7 +196,7 @@ tracked; superfile writes `hotkeys.toml` and its themes next to it (`NOFOLD`).
 ### yazi
 [yazi](https://yazi-rs.github.io) file manager, started with **`y`**: `q` quits and cds the shell
 to yazi's directory, `Q` just quits (`aliases/yazi.zsh`). Hidden files shown, sizes in the list,
-directories first; `g q` goes to `~/dotfiles`. No theme file, so yazi's default theme uses the
+directories first; `g q` goes to the dots repo. No theme file, so yazi's default theme uses the
 terminal's colors and follows Omarchy. Installs the preview helpers (ffmpeg, 7zip, poppler, resvg,
 imagemagick). Only `yazi.toml` and `keymap.toml` are tracked (`NOFOLD`, for `ya pkg`).
 
@@ -237,7 +239,7 @@ table is at the top of `aerospace.toml`. JankyBorders draws the focus border.
 ### sketchybar (macOS)
 Status bar (SbarLua) with AeroSpace workspaces, calendar, battery, wifi, volume, docker and
 GitHub/Linear/Ferdium/brew notification widgets. Installs SbarLua and the fonts, hides the macOS
-menu bar. Widget API keys come from `~/dotfiles/.env` (gitignored), e.g. `LINEAR_API_KEY=…`.
+menu bar. Widget API keys come from `.env` in the repo (gitignored), e.g. `LINEAR_API_KEY=…`.
 
 ### macos
 macOS preferences via `defaults write` (`bundles/macos/defaults.sh`): fast key repeat, no natural

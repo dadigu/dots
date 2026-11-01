@@ -1,5 +1,5 @@
 # superfile theme rendered by Omarchy from the current theme's colors.toml on every
-# `omarchy theme set` (template from ~/dotfiles, bundles/superfile).
+# `omarchy theme set` (template from dots: bundles/superfile).
 # Linked as ~/.config/superfile/theme/omarchy.toml.
 
 # Unused: code previews go through bat (code_previewer = "bat"), which follows the theme.

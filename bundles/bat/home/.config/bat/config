@@ -1,3 +1,3 @@
-# bat config, managed by ~/dotfiles (bundles/bat). Options: bat --help
+# bat config, managed by dots (bundles/bat). Options: bat --help
 # Use the terminal's ANSI palette, so bat follows the terminal theme (BAT_THEME overrides this).
 --theme=ansi

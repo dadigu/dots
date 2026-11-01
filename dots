@@ -277,7 +277,7 @@ ensure_hypr_dropins() {
   cp "$conf" "$conf.bak.$RUN_ID"
   cat >> "$conf" <<'EOF'
 
--- >>> dot: drop-ins (managed by ~/dotfiles; loads ~/.config/hypr/dot.d/*.lua)
+-- >>> dot: drop-ins (managed by dots; loads ~/.config/hypr/dot.d/*.lua)
 do
   local dir = os.getenv("HOME") .. "/.config/hypr/dot.d"
   local p = io.popen('ls -1 "' .. dir .. '"/*.lua 2>/dev/null')

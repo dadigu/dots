@@ -1,5 +1,5 @@
 # gh-dash — GitHub dashboard TUI (dlvhdr/gh-dash)
-# Managed by ~/dotfiles (bundles/gh-dash) · alias: ghd (parked)
+# Managed by dots (bundles/gh-dash) · alias: ghd (parked)
 # Filters are GitHub search syntax; gh-dash adds `is:pr` itself.
 
 # ── PR sections ───────────────────────────────────────────────────────────────
