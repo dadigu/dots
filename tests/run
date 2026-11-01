@@ -98,7 +98,7 @@ t_themes() {
 make_stubs() { # $1 = dir, $2 = log
   mkdir -p "$1"
   local c
-  for c in brew defaults killall open pgrep aerospace chsh sudo herdr gh nvim mise bun make npm \
+  for c in brew defaults killall open pgrep aerospace chsh herdr gh nvim mise bun make npm \
            ghostty sketchybar xcode-select omarchy omarchy-theme-refresh omarchy-cmd-default-browser hyprctl \
            systemctl xdg-settings fc-cache yay paru; do
     cat >"$1/$c" <<EOF
@@ -113,6 +113,9 @@ exit 0
 EOF
     chmod +x "$1/$c"
   done
+  # sudo: run as the current user; system trees go to the sandbox's DOTS_SYSROOT
+  printf '#!/bin/bash\necho "sudo $*" >>"%s"\nwhile [[ "${1:-}" == -* ]]; do shift; done\n(($#)) || exit 0\nexec "$@"\n' "$2" >"$1/sudo"
+  chmod +x "$1/sudo"
   # git: real, except `clone` (SbarLua) which just creates the target
   cat >"$1/git" <<EOF
 #!/bin/bash
@@ -135,7 +138,7 @@ simulate() { # $1 = os
   fi
   untracked >"$WORK/untracked-before"
   local -a bundles; mapfile -t bundles < <(bundles_for "$os")
-  local -a env=(env -i HOME="$home" USER="${USER:-runner}" TERM=xterm-256color PATH="$stubs:/usr/bin:/bin" DOTS_OS="$os" CI=1)
+  local -a env=(env -i HOME="$home" USER="${USER:-runner}" TERM=xterm-256color PATH="$stubs:/usr/bin:/bin" DOTS_OS="$os" DOTS_SYSROOT="$WORK/sysroot-$os" CI=1)
   # Packages are stubbed, so zsh's plugins only exist if this host has them (an Arch machine)
   [[ -d /usr/share/zsh/plugins/zsh-autosuggestions ]] || env+=(DOTS_SKIP_ZSH_CHECK=1)
 

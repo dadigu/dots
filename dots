@@ -46,6 +46,8 @@ detect_os() {
     *)      echo unknown ;;
   esac
 }
+# Test overrides: DOTS_OS=macos runs the macOS trees elsewhere; DOTS_SYSROOT=<dir> links system
+# trees under <dir> instead of / (both with a sandbox HOME, see tests/run)
 DOT_OS="${DOTS_OS:-$(detect_os)}"   # DOTS_OS=macos: test the macOS trees elsewhere (with a sandbox HOME)
 export DOT_ROOT DOT_OS
 
@@ -216,7 +218,7 @@ unlink_tree() { # $1 = source root, $2 = target root, $3 = relative path
 bundle_trees() {
   local t
   for t in home "home.$DOT_OS"; do [[ -d "$BUNDLE_DIR/$t" ]] && echo "$BUNDLE_DIR/$t|$HOME|1|"; done
-  for t in system "system.$DOT_OS"; do [[ -d "$BUNDLE_DIR/$t" ]] && echo "$BUNDLE_DIR/$t||0|sudo"; done
+  for t in system "system.$DOT_OS"; do [[ -d "$BUNDLE_DIR/$t" ]] && echo "$BUNDLE_DIR/$t|${DOTS_SYSROOT:-}|0|sudo"; done
   return 0
 }
 
