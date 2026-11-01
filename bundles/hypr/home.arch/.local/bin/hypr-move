@@ -1,0 +1,16 @@
+#!/bin/bash
+# Super+Shift+h/j/k/l: move a floating window 50px, or swap a tiled one (like yabai).
+# Usage: hypr-move l|d|u|r
+set -euo pipefail
+
+dir="$1" step=50
+if [[ "$(hyprctl activewindow -j | jq -r '.floating')" == true ]]; then
+  case "$dir" in
+    l) x=-$step y=0 ;; r) x=$step y=0 ;;
+    u) x=0 y=-$step ;; d) x=0 y=$step ;;
+    *) exit 1 ;;
+  esac
+  hyprctl dispatch "hl.dsp.window.move({ x = $x, y = $y, relative = true })" >/dev/null
+else
+  hyprctl dispatch "hl.dsp.window.swap({ direction = \"$dir\" })" >/dev/null
+fi
