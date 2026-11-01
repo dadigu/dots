@@ -95,6 +95,13 @@ LazyVim config, shared between Linux and macOS.
 - **Elsewhere** it falls back to Catppuccin Macchiato (transparent).
 - Inside herdr, `Ctrl+h/j/k/l` moves across nvim splits and herdr panes (`herdr-splits.nvim`).
 
+### herdr
+herdr config (prefix `Ctrl+Space`, herdr's default bindings plus a few overrides) with the
+`terminal` theme, so it follows Omarchy's colors. Installs the plugins herdr-splits
+(`Ctrl+h/j/k/l` across herdr panes and nvim splits), sessionizer (`prefix+f`, needs bun) and
+reviewr (`prefix+i`). Only `config.toml` is linked; plugins live in `~/.config/herdr/plugins`.
+Help with all bindings: `prefix+?`.
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**

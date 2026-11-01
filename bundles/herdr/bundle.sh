@@ -1,0 +1,54 @@
+# herdr: terminal workspace manager config + plugins.
+# Only config.toml is linked; plugins install into ~/.config/herdr/plugins (not tracked).
+# After editing config.toml: herdr config check && herdr server reload-config
+
+DESCRIPTION="herdr config (theme follows terminal) + herdr-splits, sessionizer, reviewr"
+OS=(arch macos)
+PACKAGES_ARCH=(herdr)
+DEPENDS=(nvim)   # ctrl+h/j/k/l navigation pairs with herdr-splits.nvim in the nvim bundle
+
+# owner/repo[|min herdr for latest|ref to use on older herdr]
+HERDR_PLUGINS=(
+  "lmilojevicc/herdr-splits.nvim"             # ctrl+h/j/k/l across herdr panes and nvim splits
+  "andrewchng/herdr-sessionizer"              # prefix+f / prefix+shift+f: open project / worktree workspace (needs bun)
+  "persiyanov/herdr-reviewr|0.9.3|v0.45.0"    # prefix+i: review the agent's diff in a side pane
+)
+
+version_lt() { [[ "$1" != "$2" && "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -1)" == "$1" ]]; }
+
+on_install() {
+  command -v herdr >/dev/null || die "herdr not found"
+
+  # sessionizer runs on bun
+  if ! command -v bun >/dev/null; then
+    if command -v mise >/dev/null; then
+      step "Installing bun (mise)"; mise use -g bun@latest
+    elif command -v brew >/dev/null; then
+      step "Installing bun (brew)"; brew install oven-sh/bun/bun
+    else
+      warn "bun not found; sessionizer won't run until it's installed"
+    fi
+  fi
+
+  local installed entry repo min ref key herdr_version args
+  herdr_version="$(herdr --version | awk '{print $2}')"
+  installed="$(herdr plugin list 2>/dev/null || true)"
+  for entry in "${HERDR_PLUGINS[@]}"; do
+    IFS='|' read -r repo min ref <<<"$entry"
+    key="${repo#*/}"; key="${key#herdr-}"; key="${key%.nvim}"   # e.g. splits, sessionizer, reviewr
+    if grep -qiF "$key" <<<"$installed"; then
+      ok "plugin ${repo#*/} already installed"
+      continue
+    fi
+    args=("$repo")
+    if [[ -n "$min" ]] && version_lt "$herdr_version" "$min"; then
+      warn "${repo#*/} latest needs herdr $min (have $herdr_version); installing $ref"
+      args+=(--ref "$ref")
+    fi
+    step "Installing herdr plugin ${args[*]}"
+    herdr plugin install "${args[@]}"
+  done
+
+  herdr config check
+  herdr server reload-config >/dev/null 2>&1 && ok "reloaded running herdr" || true
+}
