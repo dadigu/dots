@@ -100,7 +100,7 @@ make_stubs() { # $1 = dir, $2 = log
   local c
   for c in brew defaults killall open pgrep aerospace chsh herdr gh nvim mise bun make npm \
            ghostty sketchybar xcode-select omarchy omarchy-theme-refresh omarchy-cmd-default-browser hyprctl \
-           systemctl xdg-settings fc-cache yay paru; do
+           systemctl xdg-settings fc-cache yay paru pacman; do
     cat >"$1/$c" <<EOF
 #!/bin/bash
 echo "$c \$*" >>"$2"
