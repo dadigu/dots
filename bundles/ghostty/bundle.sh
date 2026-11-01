@@ -7,6 +7,7 @@ DESCRIPTION="Ghostty as default terminal, CaskaydiaCove font"
 OS=(arch macos)
 PACKAGES_ARCH=(ttf-cascadia-code-nerd)   # ghostty itself via `omarchy install terminal`
 PACKAGES_CASK=(ghostty font-caskaydia-cove-nerd-font)
+NOFOLD=(.config/ghostty)         # Omarchy owns ~/.config/ghostty/config; only dots.conf is ours
 
 FONT="CaskaydiaCove Nerd Font Mono"
 INCLUDE_LINE='config-file = ?dots.conf'
@@ -24,7 +25,8 @@ on_install() {
   fi
 
   # Include our settings from Omarchy's config (last, so they win)
-  [[ -f "$conf" ]] || die "missing $conf"
+  # Omarchy ships this file; on plain Arch start an empty one
+  [[ -f "$conf" ]] || { mkdir -p "$(dirname "$conf")"; : >"$conf"; }
   if ! grep -qF "$INCLUDE_MARK" "$conf"; then
     printf '\n%s\n%s\n' "$INCLUDE_MARK" "$INCLUDE_LINE" >> "$conf"
     ok "included dots.conf from ~/.config/ghostty/config"
