@@ -112,6 +112,14 @@ from it. On macOS the bundle provides the whole config (`home.macos/`).
 Two-line prompt: path and git status, then `❯` (`N` in vi normal mode), with command duration
 on the right for anything over 3s. Uses named ANSI colors, so it follows the Omarchy theme.
 
+### lazygit
+Delta diffs (`|` cycles plain / line numbers / side-by-side), colors from the terminal theme, and
+custom commands:
+- `o` on a file: open it in nvim at the first change. `o` on a commit file: that commit's diff in
+  diffview.nvim. `o` on a branch: its PR in the browser.
+- `O` on a branch: create a PR (pick base + label). `Ctrl+g`: PR menu (create, open, gh-dash).
+- `X`: fetch + prune, dry-run merge check against the selected branch.
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**

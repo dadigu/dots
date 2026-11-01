@@ -1,0 +1,111 @@
+# lazygit config, managed by ~/dotfiles (bundles/lazygit).
+# Reference: /usr/share/doc/lazygit/Config.md (or `lazygit --help`).
+gui:
+  # Named ANSI colors only, so lazygit follows the terminal (Omarchy) theme.
+  # Anything not set here uses lazygit's defaults, which are ANSI too.
+  theme:
+    activeBorderColor:
+      - yellow
+      - bold
+    branchColorPatterns:
+      '^conflicts/': red
+      '^hotfix/': red
+      '^feature/': cyan
+      '^bugfix/': yellow
+      '^chore/': blue
+      '^release/': green
+      '^adhoc/': magenta
+  # showFileTree: false
+  switchTabsWithPanelJumpKeys: true
+git:
+  autoForwardBranches: none
+  # `|` cycles through these
+  diffRenderers:
+    - command: delta --paging=never
+      name: delta
+    - command: delta --paging=never --line-numbers
+      name: delta line numbers
+    - command: delta --paging=never --side-by-side -w {{width}}
+      name: delta side-by-side
+customCommands:
+  - key: o
+    context: 'files'
+    description: 'Open file in neovim at the first change'
+    command: "~/.config/lazygit/scripts/edit.sh {{.SelectedFile.Name}}"
+    output: terminal
+  - key: o
+    context: 'commitFiles'
+    description: "Open file's commit diff in neovim (before/after, side-by-side)"
+    command: "~/.config/lazygit/scripts/diff-commit.sh {{.SelectedLocalCommit.Hash}} {{.SelectedCommitFile.Name}}"
+    output: terminal
+  - key: o
+    context: 'localBranches'
+    command: 'gh pr view --web {{.SelectedLocalBranch.Name }}'
+    description: 'Open PR for selected branch (web)'
+    loadingText: "Opening pr in browser..."
+  - key: O
+    command: "gh pr create --fill --web --base {{.Form.Branch}} --label {{.Form.Label}}"
+    context: 'localBranches'
+    description: "Create pull request on Github (web)"
+    loadingText: "Creating pull request on Github..."
+    prompts:
+      - type: "input"
+        title: "Choose BASE branch"
+        key: "Branch"
+        suggestions:
+          preset: 'branches'
+      - type: 'input'
+        title: 'Choose label'
+        key: 'Label'
+        initialValue: "feature"
+        suggestions:
+          command: "gh label list --json name --jq '.[].name'"
+  - key: <c-g>
+    description: "Github pull requests"
+    commandMenu:
+      - key: n
+        command: "gh pr create --fill --web --base {{.Form.Branch}} --label {{.Form.Label}}"
+        context: "global"
+        description: "Create pull request on Github (web)"
+        loadingText: "Creating pull request on Github..."
+        prompts:
+          - type: "input"
+            title: "Choose BASE branch"
+            key: "Branch"
+            suggestions:
+              preset: 'branches'
+          - type: 'input'
+            title: 'Choose label'
+            key: 'Label'
+            initialValue: "feature"
+            suggestions:
+              command: "gh label list --json name --jq '.[].name'"
+      - key: o
+        context: 'localBranches'
+        command: 'gh pr view --web {{.SelectedLocalBranch.Name }}'
+        description: 'Open PR for selected branch (web)'
+      - key: l
+        command: "gh dash"
+        context: "global"
+        output: "terminal"
+        description: "View pull requests (gh-dash)"
+  - key: X
+    description: "Various commands"
+    commandMenu:
+      - key: p
+        command: "git fetch -p"
+        context: "global"
+        description: "Fetch (and prune)"
+        loadingText: "Fetching"
+        prompts:
+          - type: "confirm"
+            title: "Fetch and Prune?"
+            body: "Are you sure?"
+      - key: m
+        command: "git merge-tree --write-tree HEAD {{.SelectedLocalBranch.Name}} > /dev/null 2>&1 && echo '✅ Clean merge possible' || echo '❌ Conflicts detected'"
+        context: "localBranches"
+        description: "Dry-run merge check"
+        output: popup
+keybinding:
+  files:
+    toggleTreeView: "'"
