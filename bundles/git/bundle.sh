@@ -7,6 +7,7 @@ DESCRIPTION="git config, delta pager, per-folder identities (git-identity), GitH
 OS=(arch macos)
 PACKAGES_ARCH=(git git-delta)        # gh comes from mise on Omarchy
 PACKAGES_BREW=(git git-delta gh)
+NOFOLD=(.config/git)             # git-identity writes identities/ and identity here (never tracked)
 
 on_install() {
   # GitHub CLI
