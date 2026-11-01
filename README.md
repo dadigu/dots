@@ -162,6 +162,13 @@ zsh wrapper in `aliases/superfile.zsh`). `n` opens a second file panel; Tab/`H`/
 between file panels; `s`/`p`/`m` focus sidebar / process bar / metadata. Only `config.toml` is
 tracked; superfile writes `hotkeys.toml` and its themes next to it (`NOFOLD`).
 
+### yazi
+[yazi](https://yazi-rs.github.io) file manager, started with **`y`**: `q` quits and cds the shell
+to yazi's directory, `Q` just quits (`aliases/yazi.zsh`). Hidden files shown, sizes in the list,
+directories first; `g q` goes to `~/dotfiles`. No theme file, so yazi's default theme uses the
+terminal's colors and follows Omarchy. Installs the preview helpers (ffmpeg, 7zip, poppler, resvg,
+imagemagick). Only `yazi.toml` and `keymap.toml` are tracked (`NOFOLD`, for `ya pkg`).
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**

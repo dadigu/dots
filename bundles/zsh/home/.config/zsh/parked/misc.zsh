@@ -23,14 +23,5 @@ check_run() {
   git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD | grep --quiet "$1" && eval "$2"
 }
 
-# yazi: cd to the directory you quit in (q), exit normally with Q
-y() {
-  local tmp cwd
-  tmp="$(mktemp -t yazi-cwd.XXXXXX)"
-  yazi "$@" --cwd-file="$tmp"
-  if cwd="$(command cat -- "$tmp")" && [[ -n $cwd && $cwd != $PWD ]]; then builtin cd -- "$cwd"; fi
-  rm -f -- "$tmp"
-}
-
 # One-shot Claude prompt
 clq() { claude --print "$*"; }
