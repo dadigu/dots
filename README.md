@@ -1,0 +1,71 @@
+# dotfiles
+
+Bundle-based dotfiles for Omarchy / Arch Linux (and macOS later). Each app is an
+opt-in **bundle**: one command installs its packages, symlinks its config into
+place, and runs any setup. Configs are symlinks, so this repo *is* the live
+config: edit here, changes apply immediately.
+
+```bash
+git clone https://github.com/dadigu/dotfiles ~/dotfiles
+~/dotfiles/dot install keyboard   # first run also links ~/.local/bin/dot
+dot list
+```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `dot list` | Show bundles (● = installed) |
+| `dot install <bundle>…` | Install packages, link config, run setup (pulls in dependencies) |
+| `dot link [bundle]…` | (Re)create symlinks only, e.g. after adding a file to a bundle |
+| `dot remove <bundle>…` | Run teardown and remove symlinks (packages are left installed) |
+| `dot status` | Check that installed bundles are fully linked |
+
+Anything replaced during linking is moved to `~/.local/state/dot/backups/<timestamp>/`.
+
+## Bundle layout
+
+```
+bundles/<name>/
+  bundle.sh        metadata + hooks
+  home/            → symlinked into $HOME on every OS
+  home.arch/       → $HOME, Arch/Omarchy only      (home.macos/ for macOS)
+  system/          → symlinked into / with sudo    (system.arch/, system.macos/)
+```
+
+`bundle.sh`:
+
+```bash
+DESCRIPTION="One line shown in dot list"
+OS=(arch macos)            # omit = all
+PACKAGES_ARCH=(neovim)     # also PACKAGES_AUR, PACKAGES_BREW, PACKAGES_CASK
+DEPENDS=(zsh)              # bundles installed first
+CONFLICTS=(other)          # refuse to install alongside these
+REPLACE=(.config/nvim)     # back up an existing real dir and link it whole
+
+on_install() { …; }        # after packages + links
+on_remove()  { …; }        # before links are removed
+```
+
+Linking works like GNU Stow: a missing target gets one symlink for the whole
+directory; an existing real directory is merged into (its children are linked);
+when two bundles share a directory, the folded link is split into per-child links
+automatically. System trees are never folded.
+
+### Hyprland drop-ins
+
+Bundles add Hyprland config as `home.arch/.config/hypr/dot.d/<bundle>.lua`. A
+hook helper (`ensure_hypr_dropins`) adds a small loader block to
+`~/.config/hypr/hyprland.lua` once, so Omarchy's own user files stay untouched.
+
+## Bundles
+
+### keyboard
+keyd remaps at the input-device level (works everywhere, including TTYs):
+- **Caps Lock → Escape**
+- **Hold Space → nav layer:** `h j k l` = arrows, `d`/`u` = PageDown/PageUp.
+  Tapping types a space. A space typed mid-word is always a space.
+- Omarchy's **Compose** key moves from Caps Lock to **Right Alt**.
+
+Edit `bundles/keyboard/system.arch/etc/keyd/default.conf`, then `sudo keyd reload`.
+Panic: **Backspace + Escape + Enter** kills keyd.
