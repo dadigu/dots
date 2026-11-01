@@ -198,11 +198,20 @@ settings (Advanced mode) set **Load settings from** to `file:///home/<you>/.conf
 and Save. After editing the file, Save on that page again to reload it.
 
 ### keyboard
-keyd remaps at the input-device level (works everywhere, including TTYs):
-- **Caps Lock → Escape**
+The same layer on both OSes:
 - **Hold Space → nav layer:** `h j k l` = arrows, `d`/`u` = PageDown/PageUp.
   Tapping types a space. A space typed mid-word is always a space.
-- Omarchy's **Compose** key moves from Caps Lock to **Right Alt**.
 
-Edit `bundles/keyboard/system.arch/etc/keyd/default.conf`, then `sudo keyd reload`.
-Panic: **Backspace + Escape + Enter** kills keyd.
+**Linux (keyd)** remaps at the input-device level (works everywhere, including TTYs):
+- **Caps Lock → Escape**
+- Omarchy's **Compose** key moves from Caps Lock to **Right Alt**.
+- Edit `bundles/keyboard/system.arch/etc/keyd/default.conf`, then `sudo keyd reload`.
+  Panic: **Backspace + Escape + Enter** kills keyd.
+
+**macOS (Karabiner-Elements)** from a [karabiner.ts](https://github.com/evan-liu/karabiner.ts)
+project in `bundles/keyboard/karabiner/`:
+- **Caps Lock → Hyper** (Escape when tapped), for Leader Key.
+- `dots install keyboard` runs `npm ci && npm run build`, which writes the rules into
+  `~/.config/karabiner/karabiner.json` (Karabiner's own file, not tracked). Open Karabiner once
+  first so it creates that file and gets its permissions. After editing `src/*.ts`, run
+  `npm run build` in that folder (or `npm run watch`).
