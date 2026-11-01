@@ -18,10 +18,7 @@ on_install() {
   systemctl is-active --quiet keyd || die "keyd failed to start (see: journalctl -u keyd)"
   ok "keyd running with $(readlink -f /etc/keyd/default.conf)"
 
-  if is_omarchy; then
-    ensure_hypr_dropins
-    hypr_reload || true
-  fi
+  hypr_reload || true
 }
 
 on_remove() {

@@ -207,6 +207,7 @@ link_bundle() { # call after load_bundle
     for child in "$src"/*; do link_tree "$src" "$dst" "$fold" "$(basename "$child")"; done
     SUDO=""
   done < <(bundle_trees)
+  if has_hypr_dropins; then ensure_hypr_dropins; fi
 }
 
 unlink_bundle() { # call after load_bundle
@@ -232,15 +233,27 @@ check_links() { # prints problems, returns 1 if any; call after load_bundle
   while IFS='|' read -r src dst fold sudo; do
     local child; for child in "$src"/*; do check_one "$src" "$dst" "$(basename "$child")"; done
   done < <(bundle_trees)
+  if has_hypr_dropins && ! hypr_loader_present; then
+    warn "Hyprland drop-in loader missing from ~/.config/hypr/hyprland.lua (was it refreshed?)"; bad=1
+  fi
   return $bad
 }
+
+# Does the bundle ship Hyprland drop-ins (…/.config/hypr/dot.d)? Call after load_bundle.
+has_hypr_dropins() {
+  local t
+  for t in home "home.$DOT_OS"; do [[ -d "$BUNDLE_DIR/$t/.config/hypr/dot.d" ]] && return 0; done
+  return 1
+}
+
+hypr_loader_present() { grep -qs '>>> dot: drop-ins' "$HOME/.config/hypr/hyprland.lua"; }
 
 # ── Helpers available to bundle hooks ────────────────────────────────────────
 # Ensure ~/.config/hypr/hyprland.lua loads drop-ins from ~/.config/hypr/dot.d/*.lua
 ensure_hypr_dropins() {
   local conf="$HOME/.config/hypr/hyprland.lua"
   [[ -f "$conf" ]] || { warn "no $conf, skipping Hyprland drop-in loader"; return 0; }
-  grep -q '>>> dot: drop-ins' "$conf" && return 0
+  hypr_loader_present && return 0
   cp "$conf" "$conf.bak.$RUN_ID"
   cat >> "$conf" <<'EOF'
 

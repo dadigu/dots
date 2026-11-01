@@ -54,9 +54,13 @@ automatically. System trees are never folded.
 
 ### Hyprland drop-ins
 
-Bundles add Hyprland config as `home.arch/.config/hypr/dot.d/<bundle>.lua`. A
-hook helper (`ensure_hypr_dropins`) adds a small loader block to
-`~/.config/hypr/hyprland.lua` once, so Omarchy's own user files stay untouched.
+Bundles add Hyprland config as `home.arch/.config/hypr/dot.d/<bundle>.lua`. Linking such a
+bundle adds a small loader block (`>>> dot: drop-ins`) to the end of
+`~/.config/hypr/hyprland.lua` once, so Omarchy's own user files stay untouched. Drop-ins load
+after Omarchy's defaults and your `bindings.lua`, so they win; to replace a binding,
+`hl.unbind(...)` it first, then `o.bind(...)`. Hooks call `hypr_reload` to apply and check for
+config errors. If `omarchy refresh hyprland` resets the file, `dots status` reports the missing
+loader and `dots link` restores it.
 
 ## Bundles
 
@@ -119,6 +123,12 @@ custom commands:
   diffview.nvim. `o` on a branch: its PR in the browser.
 - `O` on a branch: create a PR (pick base + label). `Ctrl+g`: PR menu (create, open, gh-dash).
 - `X`: fetch + prune, dry-run merge check against the selected branch.
+
+### vicinae
+[Vicinae](https://docs.vicinae.com) (Raycast-like launcher) on **Super+Space**; the Omarchy menu
+moves to **Super+Alt+Space** (replacing Omarchy's apps menu there). Runs as the packaged
+`vicinae.service` user unit. Settings: `Ctrl+,` in the launcher (`~/.config/vicinae/settings.json`,
+written by the GUI, not tracked).
 
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
