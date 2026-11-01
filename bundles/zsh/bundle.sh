@@ -29,7 +29,8 @@ on_install() {
     grep -qxF "$zsh_bin" /etc/shells || echo "$zsh_bin" | sudo tee -a /etc/shells >/dev/null
     step "Changing login shell to $zsh_bin (asks for your password)"
     chsh -s "$zsh_bin"
-    ok "login shell is now zsh; open a new terminal (or log out/in for everything)"
+    ok "login shell is now zsh; reboot once so the whole session picks it up"
+    info "(logging out is not enough: the systemd user manager keeps the old \$SHELL)"
   fi
 }
 
