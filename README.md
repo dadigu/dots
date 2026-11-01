@@ -7,21 +7,21 @@ config: edit here, changes apply immediately.
 
 ```bash
 git clone https://github.com/dadigu/dotfiles ~/dotfiles
-~/dotfiles/dot install keyboard   # first run also links ~/.local/bin/dot
-dot list
+~/dotfiles/dots install keyboard   # first run also links ~/.local/bin/dots
+dots list
 ```
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `dot list` | Show bundles (● = installed) |
-| `dot install <bundle>…` | Install packages, link config, run setup (pulls in dependencies) |
-| `dot link [bundle]…` | (Re)create symlinks only, e.g. after adding a file to a bundle |
-| `dot remove <bundle>…` | Run teardown and remove symlinks (packages are left installed) |
-| `dot status` | Check that installed bundles are fully linked |
+| `dots list` | Show bundles (● = installed) |
+| `dots install <bundle>…` | Install packages, link config, run setup (pulls in dependencies) |
+| `dots link [bundle]…` | (Re)create symlinks only, e.g. after adding a file to a bundle |
+| `dots remove <bundle>…` | Run teardown and remove symlinks (packages are left installed) |
+| `dots status` | Check that installed bundles are fully linked |
 
-Anything replaced during linking is moved to `~/.local/state/dot/backups/<timestamp>/`.
+Anything replaced during linking is moved to `~/.local/state/dots/backups/<timestamp>/`.
 
 ## Bundle layout
 
@@ -36,7 +36,7 @@ bundles/<name>/
 `bundle.sh`:
 
 ```bash
-DESCRIPTION="One line shown in dot list"
+DESCRIPTION="One line shown in dots list"
 OS=(arch macos)            # omit = all
 PACKAGES_ARCH=(neovim)     # also PACKAGES_AUR, PACKAGES_BREW, PACKAGES_CASK
 DEPENDS=(zsh)              # bundles installed first

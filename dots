@@ -2,22 +2,22 @@
 # dot: bundle-based dotfiles manager.
 #
 # A bundle is a directory under bundles/<name>/ containing:
-#   bundle.sh        metadata + optional hooks (sourced by dot)
+#   bundle.sh        metadata + optional hooks (sourced by dots)
 #   home/            files symlinked into $HOME           (all OSes)
 #   home.<os>/       files symlinked into $HOME           (only on <os>)
 #   system/          files symlinked into / with sudo     (all OSes)
 #   system.<os>/     files symlinked into / with sudo     (only on <os>)
 #
-# <os> is "arch" or "macos". Run `dot help` for commands.
+# <os> is "arch" or "macos". Run `dots help` for commands.
 
 set -Eeuo pipefail
 # Say what failed instead of exiting silently (-E makes this fire in functions/subshells).
-trap 'rc=$?; [[ "$BASH_COMMAND" == "("* || "$BASH_COMMAND" == *"/dot\" install"* ]] || printf "%serror:%s command failed (exit %s): %s\n" "${c_red:-}" "${c_off:-}" "$rc" "$BASH_COMMAND" >&2' ERR
+trap 'rc=$?; [[ "$BASH_COMMAND" == "("* || "$BASH_COMMAND" == *"/dots\" install"* ]] || printf "%serror:%s command failed (exit %s): %s\n" "${c_red:-}" "${c_off:-}" "$rc" "$BASH_COMMAND" >&2' ERR
 shopt -s dotglob nullglob
 
 DOT_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 BUNDLES_DIR="$DOT_ROOT/bundles"
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dot"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dots"
 INSTALLED_FILE="$STATE_DIR/installed"
 BACKUP_DIR="$STATE_DIR/backups"
 RUN_ID="$(date +%Y%m%d-%H%M%S)"
@@ -290,11 +290,11 @@ install_one() { # $1 = bundle, $2 = chain (for cycle detection)
     supports_os || die "$b does not support $DOT_OS (supports: ${OS[*]})"
     local c
     for c in "${CONFLICTS[@]}"; do
-      is_installed "$c" && die "$b conflicts with installed bundle '$c' (run: dot remove $c)"
+      is_installed "$c" && die "$b conflicts with installed bundle '$c' (run: dots remove $c)"
     done
     local d
     for d in "${DEPENDS[@]}"; do
-      is_installed "$d" || "$DOT_ROOT/dot" install "$d" || exit 1
+      is_installed "$d" || "$DOT_ROOT/dots" install "$d" || exit 1
     done
     printf '%s[%s]%s %s\n' "$c_bold" "$b" "$c_off" "$DESCRIPTION"
     install_packages
@@ -328,15 +328,14 @@ sudo_preflight() { # $@ = bundles
 }
 
 cmd_install() {
-  (($#)) || die "usage: dot install <bundle>..."
+  (($#)) || die "usage: dots install <bundle>..."
   sudo_preflight "$@"
-  ensure_self_link
   local b; for b in "$@"; do install_one "$b"; done
 }
 
 cmd_link() {
   (($#)) || set -- $(cat "$INSTALLED_FILE" 2>/dev/null)
-  (($#)) || die "nothing installed; usage: dot link <bundle>..."
+  (($#)) || die "nothing installed; usage: dots link <bundle>..."
   local b
   for b in "$@"; do
     bundle_exists "$b" || die "no such bundle: $b"
@@ -345,7 +344,7 @@ cmd_link() {
 }
 
 cmd_remove() {
-  (($#)) || die "usage: dot remove <bundle>..."
+  (($#)) || die "usage: dots remove <bundle>..."
   local b
   for b in "$@"; do
     bundle_exists "$b" || die "no such bundle: $b"
@@ -367,33 +366,35 @@ cmd_status() {
   for b in $(cat "$INSTALLED_FILE" 2>/dev/null); do
     any=1
     if ! bundle_exists "$b"; then warn "$b: bundle no longer exists in repo"; continue; fi
-    ( load_bundle "$b"; if check_links; then ok "$b"; else warn "$b has missing links (run: dot link $b)"; fi )
+    ( load_bundle "$b"; if check_links; then ok "$b"; else warn "$b has missing links (run: dots link $b)"; fi )
   done
   ((any)) || info "no bundles installed"
 }
 
 ensure_self_link() {
-  local bin="$HOME/.local/bin/dot"
-  [[ -L "$bin" && "$(readlink "$bin")" == "$DOT_ROOT/dot" ]] && return 0
+  local bin="$HOME/.local/bin/dots"
+  [[ -L "$bin" && "$(readlink "$bin")" == "$DOT_ROOT/dots" ]] && return 0
   mkdir -p "$(dirname "$bin")"
   [[ -e "$bin" || -L "$bin" ]] && { warn "$bin exists and is not ours, leaving it"; return 0; }
-  ln -s "$DOT_ROOT/dot" "$bin"
-  ok "linked ~/.local/bin/dot"
+  ln -s "$DOT_ROOT/dots" "$bin"
+  ok "linked ~/.local/bin/dots"
+  case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) warn "~/.local/bin is not on your PATH" ;; esac
 }
 
 cmd_help() {
   cat <<EOF
-${c_bold}dot${c_off}: bundle-based dotfiles (repo: ${DOT_ROOT/#$HOME/\~}, os: $DOT_OS)
+${c_bold}dots${c_off}: bundle-based dotfiles (repo: ${DOT_ROOT/#$HOME/\~}, os: $DOT_OS)
 
-  dot list                  show bundles (● = installed)
-  dot install <bundle>...   install packages, symlink config, run setup
-  dot link [bundle]...      (re)create symlinks only (default: all installed)
-  dot remove <bundle>...    run teardown and remove symlinks (packages stay)
-  dot status                verify links of installed bundles
-  dot cd                    print the repo path  (cd "\$(dot cd)")
+  dots list                  show bundles (● = installed)
+  dots install <bundle>...   install packages, symlink config, run setup
+  dots link [bundle]...      (re)create symlinks only (default: all installed)
+  dots remove <bundle>...    run teardown and remove symlinks (packages stay)
+  dots status                verify links of installed bundles
+  dots cd                    print the repo path  (cd "\$(dots cd)")
 EOF
 }
 
+ensure_self_link
 case "${1:-help}" in
   list|ls)        shift; cmd_list "$@" ;;
   install|i)      shift; cmd_install "$@" ;;
@@ -402,5 +403,5 @@ case "${1:-help}" in
   status|st)      shift; cmd_status "$@" ;;
   cd)             echo "$DOT_ROOT" ;;
   help|-h|--help) cmd_help ;;
-  *)              die "unknown command: $1 (see: dot help)" ;;
+  *)              die "unknown command: $1 (see: dots help)" ;;
 esac
