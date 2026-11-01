@@ -169,6 +169,17 @@ directories first; `g q` goes to `~/dotfiles`. No theme file, so yazi's default 
 terminal's colors and follows Omarchy. Installs the preview helpers (ffmpeg, 7zip, poppler, resvg,
 imagemagick). Only `yazi.toml` and `keymap.toml` are tracked (`NOFOLD`, for `ya pkg`).
 
+### gh-dash
+[gh-dash](https://github.com/dlvhdr/gh-dash) GitHub dashboard (`gh dash`, a gh extension; also
+lazygit's `Ctrl+g` → `l`). Sections: needs my review, my PRs, open PRs, and my / assigned /
+involved issues. **Enter** reviews a PR in tuicr, **Shift+Enter** in a new herdr tab, `d` shows the
+diff in diffnav. Colors are ANSI numbers, so it follows the terminal theme.
+
+### tuicr
+[tuicr](https://github.com/agavra/tuicr) code review TUI (local changes or `tuicr pr owner/repo#n`):
+side-by-side, vim keys, `;` leader, typed comments (issue / suggestion / question / nit / praise).
+Theme from an Omarchy theme template, linked as `~/.config/tuicr/themes/omarchy.toml`.
+
 ### vivaldi
 Vivaldi as the default browser (links and Omarchy's web apps open in it), with proprietary codecs.
 `~/.config/vivaldi-stable.conf` holds launch flags (native Wayland, gnome-libsecret passwords),
