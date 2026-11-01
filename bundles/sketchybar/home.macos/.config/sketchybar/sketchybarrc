@@ -1,0 +1,5 @@
+#!/usr/bin/env lua
+
+-- Source environment and load helpers before init
+require("helpers")
+require("init")
