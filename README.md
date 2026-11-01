@@ -139,6 +139,13 @@ Made to look like part of Omarchy:
 `~/.config/vicinae/settings.json` stays Vicinae's own file (its settings window, `Ctrl+,`,
 rewrites it); the bundle only adds `dots.json` to its `imports` and sets the theme name.
 
+### hypr
+Personal Hyprland tweaks on top of Omarchy's defaults, in one drop-in (`dot.d/hypr.lua`):
+- **Super+H/J/K/L** focus, **Super+Shift+H/J/K/L** swap (Omarchy's arrow bindings still work).
+- Moved to make room: toggle split → **Super+R**, workspace layout → **Super+Y**,
+  keybindings cheat sheet → **Super+Alt+K** (was Omarchy's tmux cheat sheet).
+- Resize stays Omarchy's: **Super+`-`/`=`** (add Shift for vertical, Alt for small steps, Ctrl for big ones).
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**
