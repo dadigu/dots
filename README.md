@@ -86,6 +86,15 @@ in `~/.local/state/zsh` and `~/.cache/zsh`, outside the repo.
   which run through bash so they track Omarchy updates.
 - `os/arch.zsh`, `os/macos.zsh`: per-OS env, plugin paths and completions.
 
+### nvim
+LazyVim config, shared between Linux and macOS.
+- **On Omarchy** it follows the system theme. `lua/plugins/theme.lua` is linked to Omarchy's
+  current theme at install time (gitignored). `lua/plugins/omarchy.lua` loads Omarchy's theme
+  plugins, live theme reload and transparent statusline straight from the `omarchy-nvim`
+  package, plus its clipboard provider for herdr/tmux/SSH and its transparency.
+- **Elsewhere** it falls back to Catppuccin Macchiato (transparent).
+- Inside herdr, `Ctrl+h/j/k/l` moves across nvim splits and herdr panes (`herdr-splits.nvim`).
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**
