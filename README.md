@@ -74,6 +74,18 @@ git-identity which        # identity in effect here
 They're stored in `~/.config/git/identities/` and `~/.config/git/identity` (generated and
 included by the config via `includeIf "gitdir:…"`).
 
+### zsh
+zsh as login shell with autosuggestions, syntax highlighting, vi-mode, fzf, zoxide (`cd`),
+starship and mise. Config lives in `~/.config/zsh` (`ZDOTDIR`). History and caches are kept
+in `~/.local/state/zsh` and `~/.cache/zsh`, outside the repo.
+
+- `aliases/*.zsh`: always on (small core)
+- `parked/*.zsh`: everything else, off until enabled. `parked` browses them with fzf
+  (preview, Enter toggles); `parked enable <name>` works too. Enabled names are saved in
+  `parked/enabled`. Includes Omarchy's bash helpers (`compress`, `iso2sd`, herdr layouts, …),
+  which run through bash so they track Omarchy updates.
+- `os/arch.zsh`, `os/macos.zsh`: per-OS env, plugin paths and completions.
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**

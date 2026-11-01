@@ -1,0 +1,38 @@
+# zsh: shell config with autosuggestions, syntax highlighting, vi-mode,
+# fzf/zoxide/starship/mise integrations, a small core of aliases, and "parked"
+# aliases/functions you can enable one at a time (run: parked).
+
+DESCRIPTION="zsh + plugins, core aliases, parked aliases (parked), login shell"
+OS=(arch macos)
+PACKAGES_ARCH=(zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions eza fzf zoxide bat fd starship)
+PACKAGES_AUR=(zsh-vi-mode)
+PACKAGES_BREW=(zsh-autosuggestions zsh-syntax-highlighting zsh-completions zsh-vi-mode eza fzf zoxide bat fd starship mise)
+
+on_install() {
+  local zsh_bin; zsh_bin="$(command -v zsh)"
+
+  # Smoke test before making it the login shell: an interactive zsh must start cleanly.
+  local out
+  out="$("$zsh_bin" -i -c 'print -r -- __zsh_ok__' 2>&1 </dev/null)" || true
+  if [[ "$out" != *__zsh_ok__* || "$(grep -v __zsh_ok__ <<<"$out")" == *[![:space:]]* ]]; then
+    warn "zsh printed errors on startup; not changing login shell:"
+    printf '%s\n' "$out" >&2
+    return 1
+  fi
+  ok "interactive zsh starts cleanly"
+
+  local current
+  current="$(getent passwd "$USER" 2>/dev/null | cut -d: -f7 || dscl . -read "$HOME" UserShell 2>/dev/null | awk '{print $2}')"
+  if [[ "$current" == "$zsh_bin" ]]; then
+    ok "login shell is already zsh"
+  else
+    grep -qxF "$zsh_bin" /etc/shells || echo "$zsh_bin" | sudo tee -a /etc/shells >/dev/null
+    step "Changing login shell to $zsh_bin (asks for your password)"
+    chsh -s "$zsh_bin"
+    ok "login shell is now zsh; open a new terminal (or log out/in for everything)"
+  fi
+}
+
+on_remove() {
+  warn "login shell stays zsh; switch back with: chsh -s /bin/bash"
+}
