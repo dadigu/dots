@@ -169,6 +169,13 @@ directories first; `g q` goes to `~/dotfiles`. No theme file, so yazi's default 
 terminal's colors and follows Omarchy. Installs the preview helpers (ffmpeg, 7zip, poppler, resvg,
 imagemagick). Only `yazi.toml` and `keymap.toml` are tracked (`NOFOLD`, for `ya pkg`).
 
+### surfingkeys
+Config for the [Surfingkeys](https://github.com/brookhong/Surfingkeys) extension, linked to
+`~/.config/surfingkeys/config.js`. The extension loads it straight from there, once per browser:
+enable **Allow access to file URLs** for Surfingkeys on the extensions page, then in Surfingkeys'
+settings (Advanced mode) set **Load settings from** to `file:///home/<you>/.config/surfingkeys/config.js`
+and Save. After editing the file, Save on that page again to reload it.
+
 ### keyboard
 keyd remaps at the input-device level (works everywhere, including TTYs):
 - **Caps Lock → Escape**
