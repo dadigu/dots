@@ -1,16 +1,18 @@
 -- hypr bundle (~/dotfiles/bundles/hypr): tweaks on top of Omarchy's bindings.
 -- See all bindings: Super+Alt+K (moved from Super+K).
 
--- Free up Super+J/K/L, and Super+Alt+K (Omarchy's tmux cheat sheet, unused here)
+-- Free up Super+J/K/L, Super+Alt+K (Omarchy's tmux cheat sheet, unused here) and Super+Alt+F
 hl.unbind("SUPER + J")
 hl.unbind("SUPER + K")
 hl.unbind("SUPER + L")
 hl.unbind("SUPER + ALT + K")
+hl.unbind("SUPER + ALT + F")
 
 -- Their new homes
 o.bind("SUPER + R", "Toggle window split", hl.dsp.layout("togglesplit"))
 o.bind("SUPER + Y", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 o.bind("SUPER + ALT + K", "Keybindings", "omarchy-menu-keybindings")
+o.bind("SUPER + M", "Full width", hl.dsp.window.fullscreen({ mode = "maximized" }))
 
 -- Vim keys for focus and swap (Omarchy's Super+arrows / Super+Shift+arrows still work)
 o.bind("SUPER + H", "Focus on left window", hl.dsp.focus({ direction = "l" }))
