@@ -42,6 +42,7 @@ PACKAGES_ARCH=(neovim)     # also PACKAGES_AUR, PACKAGES_BREW, PACKAGES_CASK
 DEPENDS=(zsh)              # bundles installed first
 CONFLICTS=(other)          # refuse to install alongside these
 REPLACE=(.config/nvim)     # back up an existing real dir and link it whole
+NOFOLD=(.config/superfile) # never link this dir whole (the app writes its own files there)
 
 on_install() { …; }        # after packages + links
 on_remove()  { …; }        # before links are removed
