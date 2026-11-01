@@ -42,7 +42,7 @@ on_install() {
       ok "plugin ${repo#*/} already installed"
       continue
     fi
-    args=("$repo")
+    args=("$repo" --yes)   # the plugins are chosen here; don't ask (and there's no prompt in CI)
     if [[ -n "$min" ]] && version_lt "$herdr_version" "$min"; then
       warn "${repo#*/} latest needs herdr $min (have $herdr_version); installing $ref"
       args+=(--ref "$ref")
