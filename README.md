@@ -5,20 +5,32 @@ opt-in **bundle**: one command installs its packages, symlinks its config into
 place, and runs any setup. Configs are symlinks, so this repo *is* the live
 config: edit here, changes apply immediately.
 
-On macOS, install [Homebrew](https://brew.sh) first (`dots` needs a newer bash than macOS ships,
-and re-runs itself under Homebrew's). Themes: on Omarchy, bundles follow the Omarchy theme; on
-macOS they default to Catppuccin Macchiato.
+Themes: on Omarchy, bundles follow the Omarchy theme; on macOS they default to Catppuccin
+Macchiato. Clone to `~/dotfiles` (a few configs point there).
+
+**Omarchy**
 
 ```bash
 git clone https://github.com/dadigu/dotfiles ~/dotfiles
-~/dotfiles/dots install keyboard   # first run also links ~/.local/bin/dots
-dots list
+~/dotfiles/dots setup                    # nothing to do on Omarchy yet
+~/dotfiles/dots install keyboard git zsh # first run also links ~/.local/bin/dots
 ```
+
+**macOS** (`git` asks to install the Command Line Tools the first time)
+
+```bash
+git clone https://github.com/dadigu/dotfiles ~/dotfiles
+~/dotfiles/dots setup                    # Command Line Tools + Homebrew
+~/dotfiles/dots install zsh git nvim
+```
+
+`dots` runs on the bash macOS ships (3.2), so nothing else is needed first.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
+| `dots setup` | Prepare a fresh machine (`setup/<os>.sh`; macOS: Command Line Tools, Homebrew) |
 | `dots list` | Show bundles (● = installed) |
 | `dots install <bundle>…` | Install packages, link config, run setup (pulls in dependencies) |
 | `dots link [bundle]…` | (Re)create symlinks only, e.g. after adding a file to a bundle |

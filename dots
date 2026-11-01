@@ -10,17 +10,9 @@
 #
 # <os> is "arch" or "macos". Run `dots help` for commands.
 
-# macOS ships bash 3.2 as /bin/bash; dots needs bash 4+. Re-run under Homebrew's bash.
-# (Everything above `set` must stay bash 3.2 compatible.)
-if ((BASH_VERSINFO[0] < 4)); then
-  for b in /opt/homebrew/bin/bash /usr/local/bin/bash; do
-    [ -x "$b" ] && exec "$b" "$0" "$@"
-  done
-  echo "dots needs bash 4 or newer. On macOS: install Homebrew (https://brew.sh), then: brew install bash" >&2
-  exit 1
-fi
-
-set -Eeuo pipefail
+# Runs on bash 3.2 (macOS /bin/bash) and newer: no bash 4 features, and no `set -u`, since
+# bash before 4.4 treats expanding an empty array ("${DEPENDS[@]}") as an unbound variable.
+set -Eeo pipefail
 # Say what failed instead of exiting silently (-E makes this fire in functions/subshells).
 trap 'rc=$?; [[ "$BASH_COMMAND" == "("* || "$BASH_COMMAND" == *"/dots\" install"* ]] || printf "%serror:%s command failed (exit %s): %s\n" "${c_red:-}" "${c_off:-}" "$rc" "$BASH_COMMAND" >&2' ERR
 shopt -s dotglob nullglob
@@ -54,6 +46,10 @@ detect_os() {
 }
 DOT_OS="${DOTS_OS:-$(detect_os)}"   # DOTS_OS=macos: test the macOS trees elsewhere (with a sandbox HOME)
 export DOT_ROOT DOT_OS
+
+if [[ "$DOT_OS" == macos ]] && ! command -v brew >/dev/null; then
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [[ -x "$b" ]] && eval "$("$b" shellenv)" && break; done
+fi
 
 is_omarchy() { [[ "$DOT_OS" == arch && -d /usr/share/omarchy ]]; }
 # Can hooks ask questions? (a terminal, and not CI). Hooks skip prompts and say what to run instead.
@@ -117,7 +113,7 @@ install_packages() { # call after load_bundle
       fi
       ;;
     macos)
-      command -v brew >/dev/null || { ((${#PACKAGES_BREW[@]} + ${#PACKAGES_CASK[@]})) && die "Homebrew is required"; return 0; }
+      command -v brew >/dev/null || { ((${#PACKAGES_BREW[@]} + ${#PACKAGES_CASK[@]})) && die "Homebrew is required (run: dots setup)"; return 0; }
       if ((${#PACKAGES_BREW[@]})); then step "brew install ${PACKAGES_BREW[*]}"; brew install "${PACKAGES_BREW[@]}"; fi
       if ((${#PACKAGES_CASK[@]})); then step "brew install --cask ${PACKAGES_CASK[*]}"; brew install --cask "${PACKAGES_CASK[@]}"; fi
       ;;
@@ -421,10 +417,21 @@ ensure_self_link() {
   case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) warn "~/.local/bin is not on your PATH" ;; esac
 }
 
+# Prepare a fresh machine for bundles: setup/<os>.sh (e.g. macOS: Command Line Tools + Homebrew)
+cmd_setup() {
+  local script="$DOT_ROOT/setup/$DOT_OS.sh"
+  [[ -f "$script" ]] || die "no setup for $DOT_OS"
+  printf '%s[setup]%s %s\n' "$c_bold" "$c_off" "$DOT_OS"
+  # shellcheck disable=SC1090
+  source "$script"
+  printf '%s✓ ready; next: dots install <bundle>...%s\n' "$c_green" "$c_off"
+}
+
 cmd_help() {
   cat <<EOF
 ${c_bold}dots${c_off}: bundle-based dotfiles (repo: ${DOT_ROOT/#$HOME/\~}, os: $DOT_OS)
 
+  dots setup                 prepare a fresh machine (macOS: Command Line Tools, Homebrew)
   dots list                  show bundles (● = installed)
   dots install <bundle>...   install packages, symlink config, run setup
   dots link [bundle]...      (re)create symlinks only (default: all installed)
@@ -436,6 +443,7 @@ EOF
 
 ensure_self_link
 case "${1:-help}" in
+  setup)          cmd_setup ;;
   list|ls)        shift; cmd_list "$@" ;;
   install|i)      shift; cmd_install "$@" ;;
   link)           shift; cmd_link "$@" ;;
