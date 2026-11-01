@@ -1,0 +1,21 @@
+#!/bin/bash
+# Toggle the active workspace between dwindle (splits) and monocle (one full-size window at a
+# time; Super+N/P cycles). Same approach as omarchy-hyprland-workspace-layout-toggle, which
+# toggles dwindle/scrolling; the choice is saved where Omarchy restores it from on reload.
+set -euo pipefail
+
+ws=$(hyprctl activeworkspace -j | jq -r '.id')
+[[ $ws =~ ^-?[0-9]+$ ]] || exit 1
+current=$(hyprctl activeworkspace -j | jq -r '.tiledLayout')
+
+case "$current" in
+  monocle) layout=dwindle ;;
+  *) layout=monocle ;;
+esac
+
+dir="$HOME/.local/state/omarchy/workspace-layouts"
+mkdir -p "$dir"
+printf 'hl.workspace_rule({ workspace = "%s", layout = "%s" })\n' "$ws" "$layout" >"$dir/$ws.lua"
+
+hyprctl eval "hl.workspace_rule({ workspace = \"$ws\", layout = \"$layout\" })" >/dev/null
+omarchy-notification-send -g 󱂬 "Workspace layout set to $layout"
