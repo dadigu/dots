@@ -1,9 +1,13 @@
 # dotfiles
 
-Bundle-based dotfiles for Omarchy / Arch Linux (and macOS later). Each app is an
+Bundle-based dotfiles for Omarchy / Arch Linux and macOS. Each app is an
 opt-in **bundle**: one command installs its packages, symlinks its config into
 place, and runs any setup. Configs are symlinks, so this repo *is* the live
 config: edit here, changes apply immediately.
+
+On macOS, install [Homebrew](https://brew.sh) first (`dots` needs a newer bash than macOS ships,
+and re-runs itself under Homebrew's). Themes: on Omarchy, bundles follow the Omarchy theme; on
+macOS they default to Catppuccin Macchiato.
 
 ```bash
 git clone https://github.com/dadigu/dotfiles ~/dotfiles
@@ -196,6 +200,25 @@ Config for the [Surfingkeys](https://github.com/brookhong/Surfingkeys) extension
 enable **Allow access to file URLs** for Surfingkeys on the extensions page, then in Surfingkeys'
 settings (Advanced mode) set **Load settings from** to `file:///home/<you>/.config/surfingkeys/config.js`
 and Save. After editing the file, Save on that page again to reload it.
+
+### aerospace (macOS)
+[AeroSpace](https://nikitabobko.github.io/AeroSpace/guide) tiling window manager with the same
+bindings as the hypr bundle and Omarchy, **Left Alt instead of Super**: `alt-h/j/k/l` focus,
+`alt-shift-h/j/k/l` move, `alt-1..9` workspaces, `alt-y` tiles ↔ accordion (≈ monocle), `alt-n/p`
+next/previous window, `alt-m` fill, `alt-f` native fullscreen, `alt-t` float, `alt-w` close,
+`alt-arrows` resize, `alt-enter` terminal, `alt-shift-<letter>` apps (Omarchy's letters). The full
+table is at the top of `aerospace.toml`. JankyBorders draws the focus border.
+
+### sketchybar (macOS)
+Status bar (SbarLua) with AeroSpace workspaces, calendar, battery, wifi, volume, docker and
+GitHub/Linear/Ferdium/brew notification widgets. Installs SbarLua and the fonts, hides the macOS
+menu bar. Widget API keys come from `~/dotfiles/.env` (gitignored), e.g. `LINEAR_API_KEY=…`.
+
+### macos
+macOS preferences via `defaults write` (`bundles/macos/defaults.sh`): fast key repeat, no natural
+scrolling, tap to click, Finder list view with hidden files and extensions, an auto-hiding tiny
+Dock, PNG screenshots without shadows. Re-runnable; the Dock's app icons are only cleared on the
+first install.
 
 ### keyboard
 The same layer on both OSes:
