@@ -52,7 +52,7 @@ detect_os() {
     *)      echo unknown ;;
   esac
 }
-DOT_OS="$(detect_os)"
+DOT_OS="${DOTS_OS:-$(detect_os)}"   # DOTS_OS=macos: test the macOS trees elsewhere (with a sandbox HOME)
 export DOT_ROOT DOT_OS
 
 is_omarchy() { [[ -d /usr/share/omarchy ]]; }
