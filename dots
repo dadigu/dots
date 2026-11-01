@@ -310,7 +310,10 @@ install_one() { # $1 = bundle, $2 = chain (for cycle detection)
 # Does a bundle need root (system files or OS packages)? Call after load_bundle.
 needs_sudo() {
   [[ -n "$(bundle_trees | grep '|sudo$')" ]] && return 0
-  [[ "$DOT_OS" == arch ]] && ((${#PACKAGES_ARCH[@]} + ${#PACKAGES_AUR[@]})) && return 0
+  if [[ "$DOT_OS" == arch ]] && ((${#PACKAGES_ARCH[@]} + ${#PACKAGES_AUR[@]})); then
+    # pacman -T prints the packages that aren't installed; sudo only if any are missing
+    [[ -n "$(pacman -T "${PACKAGES_ARCH[@]}" "${PACKAGES_AUR[@]}" 2>/dev/null)" ]] && return 0
+  fi
   return 1
 }
 
