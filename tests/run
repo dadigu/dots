@@ -1,0 +1,201 @@
+#!/usr/bin/env bash
+# Repo checks that need no real macOS or Omarchy: syntax, generated files, and simulated
+# installs into sandbox homes. macOS-only commands (brew, defaults, open, …) are stubbed and
+# logged, so every bundle's hooks run end to end.
+#
+#   tests/run              all checks
+#   tests/run syntax       one group: syntax | themes | macos | arch | karabiner
+#
+# Needs: bash 4+, zsh, python3 (3.11+), luac (5.4), git; npm for the karabiner group.
+set -Eeuo pipefail
+shopt -s nullglob globstar
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+fails=0
+
+pass() { printf '  \e[32m✓\e[0m %s\n' "$*"; }
+fail() { printf '  \e[31m✗\e[0m %s\n' "$*"; fails=$((fails + 1)); }
+group() { printf '\n\e[1m%s\e[0m\n' "$*"; }
+
+bundles_for() { # $1 = os → bundles that support it
+  local b
+  for b in "$ROOT"/bundles/*/; do
+    (OS=(); source "$b/bundle.sh"; [[ ${#OS[@]} -eq 0 || " ${OS[*]} " == *" $1 "* ]]) && basename "$b"
+  done
+}
+
+# ── syntax ───────────────────────────────────────────────────────────────────
+t_syntax() {
+  group "Syntax"
+  local f bad=0
+  for f in "$ROOT/dots" "$ROOT"/bundles/*/bundle.sh "$ROOT"/bundles/**/*.sh "$ROOT"/bundles/**/bin/* "$ROOT"/bundles/hypr/home.arch/.local/bin/*; do
+    [[ -f "$f" ]] || continue
+    if [[ "$f" == *.sh || "$f" == */bundle.sh || "$f" == */dots || "$(head -1 "$f")" == *bash* ]]; then
+      bash -n "$f" 2>"$WORK/err" || { fail "bash: ${f#"$ROOT"/}: $(cat "$WORK/err")"; bad=1; }
+    fi
+  done
+  ((bad)) || pass "bash scripts parse"
+
+  bad=0
+  for f in "$ROOT"/bundles/**/*.zsh "$ROOT"/bundles/zsh/home/.zshenv "$ROOT"/bundles/zsh/home/.config/zsh/.zshrc; do
+    zsh -n "$f" 2>"$WORK/err" || { fail "zsh: ${f#"$ROOT"/}: $(cat "$WORK/err")"; bad=1; }
+  done
+  ((bad)) || pass "zsh files parse"
+
+  bad=0
+  local luac; luac="$(command -v luac5.4 || command -v luac || true)"
+  if [[ -n "$luac" ]]; then
+    for f in "$ROOT"/bundles/**/*.lua "$ROOT"/bundles/sketchybar/home.macos/.config/sketchybar/sketchybarrc; do
+      "$luac" -p "$f" 2>"$WORK/err" || { fail "lua: ${f#"$ROOT"/}: $(cat "$WORK/err")"; bad=1; }
+    done
+    ((bad)) || pass "lua files parse"
+  else
+    fail "luac not found"
+  fi
+
+  python3 - "$ROOT" <<'PY' && pass "toml and json files parse" || fail "toml/json parse errors (above)"
+import json, pathlib, sys, tomllib
+root = pathlib.Path(sys.argv[1]) / "bundles"
+bad = 0
+for p in root.rglob("*"):
+    if "node_modules" in p.parts or not p.is_file():
+        continue
+    try:
+        if p.suffix == ".toml":
+            tomllib.loads(p.read_text())
+        elif p.suffix == ".json":
+            json.loads(p.read_text())
+    except Exception as e:
+        print(f"    {p.relative_to(root.parent)}: {e}")
+        bad = 1
+sys.exit(bad)
+PY
+}
+
+# ── themes ───────────────────────────────────────────────────────────────────
+t_themes() {
+  group "Themes"
+  # The macOS fallbacks are rendered from the Omarchy templates; they must be up to date.
+  local tpl out name
+  for tpl in "$ROOT"/bundles/*/home.arch/.config/omarchy/themed/*.tpl; do
+    name="$(basename "$tpl" .toml.tpl)"
+    for out in "$ROOT"/bundles/"$name"/home.macos/.config/"$name"/{theme,themes}/dots.toml; do
+      [[ -f "$out" ]] || continue
+      # (run from the repo root: the generated header names the template by its relative path)
+      if (cd "$ROOT" && tools/render-theme tools/catppuccin-macchiato.colors.toml "${tpl#"$ROOT"/}" "$WORK/$name.toml") && cmp -s "$WORK/$name.toml" "$out"; then
+        pass "$name macOS theme matches its template"
+      else
+        fail "$name macOS theme is stale: tools/render-theme tools/catppuccin-macchiato.colors.toml ${tpl#"$ROOT"/} ${out#"$ROOT"/}"
+      fi
+    done
+  done
+  if cat "$ROOT"/bundles/*/home.macos/.config/*/theme*/dots.toml | grep -qF '{{'; then fail "unrendered {{ }} in a macOS theme"; else pass "no template placeholders in the macOS themes"; fi
+}
+
+# ── simulated installs ───────────────────────────────────────────────────────
+make_stubs() { # $1 = dir, $2 = log
+  mkdir -p "$1"
+  local c
+  for c in brew defaults killall open pgrep aerospace chsh sudo herdr gh nvim mise bun make npm \
+           ghostty sketchybar omarchy omarchy-theme-refresh omarchy-cmd-default-browser hyprctl \
+           systemctl xdg-settings fc-cache; do
+    cat >"$1/$c" <<EOF
+#!/bin/bash
+echo "$c \$*" >>"$2"
+case "$c \${1:-}" in
+  "herdr --version") echo "herdr 0.9.5" ;;
+  "pgrep "*) exit 1 ;;
+  "omarchy font") echo "CaskaydiaCove Nerd Font Mono" ;;
+esac
+exit 0
+EOF
+    chmod +x "$1/$c"
+  done
+  # git: real, except `clone` (SbarLua) which just creates the target
+  cat >"$1/git" <<EOF
+#!/bin/bash
+if [[ "\${1:-}" == clone ]]; then echo "git \$*" >>"$2"; mkdir -p "\${@: -1}"; exit 0; fi
+exec "$(command -v git)" "\$@"
+EOF
+  chmod +x "$1/git"
+}
+
+untracked() { git -C "$ROOT" ls-files --others --exclude-standard -- bundles | sort; }
+
+simulate() { # $1 = os
+  local os="$1" home="$WORK/home-$1" stubs="$WORK/stubs-$1" log="$WORK/calls-$1.log"
+  mkdir -p "$home"
+  make_stubs "$stubs" "$log"
+  if [[ "$os" == arch ]]; then # files a fresh Omarchy install provides
+    mkdir -p "$home/.config/hypr" "$home/.config/ghostty"
+    echo 'require("default.hypr.omarchy")' >"$home/.config/hypr/hyprland.lua"
+    echo 'theme = omarchy' >"$home/.config/ghostty/config"
+  fi
+  untracked >"$WORK/untracked-before"
+  local -a bundles; mapfile -t bundles < <(bundles_for "$os")
+  local -a env=(env -i HOME="$home" USER="${USER:-runner}" TERM=xterm-256color PATH="$stubs:/usr/bin:/bin" DOTS_OS="$os" CI=1)
+
+  if "${env[@]}" "$ROOT/dots" install "${bundles[@]}" </dev/null >"$WORK/install-$os.log" 2>&1; then
+    pass "dots install: ${#bundles[@]} $os bundles"
+  else
+    fail "dots install failed for $os:"; tail -n 15 "$WORK/install-$os.log" | sed 's/^/      /'
+    return
+  fi
+  if "${env[@]}" "$ROOT/dots" status >"$WORK/status-$os.log" 2>&1 && ! grep -q '!' "$WORK/status-$os.log"; then
+    pass "dots status: everything linked"
+  else
+    fail "dots status reports problems:"; grep '!' "$WORK/status-$os.log" | sed 's/^/      /'
+  fi
+
+  # Directories apps write into must be real dirs in $HOME, never links into the repo
+  local d bad=0
+  for d in .config .local .local/bin .local/share .local/state .config/git .config/herdr \
+           .config/lazygit .config/superfile .config/superfile/theme .config/tuicr .config/yazi .config/ghostty .config/vicinae; do
+    if [[ -L "$home/$d" ]]; then fail "$d is linked whole into the repo"; bad=1; fi
+  done
+  ((bad)) || pass "app-written directories stay out of the repo"
+
+  # Nothing may have been written into the repo (untracked files that weren't there before)
+  local stray; stray="$(comm -13 "$WORK/untracked-before" <(untracked))"
+  if [[ -z "$stray" ]]; then pass "no files written into the repo"; else fail "files written into the repo: $stray"; fi
+
+  # Removing everything leaves no links behind
+  if "${env[@]}" "$ROOT/dots" remove "${bundles[@]}" </dev/null >"$WORK/remove-$os.log" 2>&1; then
+    # (~/.local/bin/dots is dots' own link, not part of a bundle)
+    local left; left="$(find "$home" -type l -lname "$ROOT/*" ! -path "$home/.local/bin/dots" | sed "s|$home/||")"
+    if [[ -z "$left" ]]; then pass "dots remove: no links left"; else fail "links left after remove: $left"; fi
+  else
+    fail "dots remove failed for $os:"; tail -n 10 "$WORK/remove-$os.log" | sed 's/^/      /'
+  fi
+}
+
+t_macos() { group "Simulated macOS install"; simulate macos; }
+t_arch()  { group "Simulated Arch install"; simulate arch; }
+
+# ── karabiner ────────────────────────────────────────────────────────────────
+t_karabiner() {
+  group "Karabiner rules (karabiner.ts build)"
+  command -v npm >/dev/null || { fail "npm not found"; return; }
+  local home="$WORK/home-karabiner"
+  mkdir -p "$home/.config/karabiner"
+  echo '{"profiles":[{"name":"Default profile","selected":true,"complex_modifications":{"rules":[]}}]}' \
+    >"$home/.config/karabiner/karabiner.json"
+  cp -r "$ROOT/bundles/keyboard/karabiner" "$WORK/karabiner"
+  rm -rf "$WORK/karabiner/node_modules"
+  if (cd "$WORK/karabiner" && HOME="$home" npm ci --silent && HOME="$home" npm run --silent build) >"$WORK/karabiner.log" 2>&1; then
+    local n; n="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["profiles"][0]["complex_modifications"]["rules"]))' "$home/.config/karabiner/karabiner.json")"
+    ((n > 0)) && pass "build writes $n rules into the Default profile" || fail "build wrote no rules"
+  else
+    fail "karabiner build failed:"; tail -n 10 "$WORK/karabiner.log" | sed 's/^/      /'
+  fi
+}
+
+groups=("${@:-syntax themes macos arch karabiner}")
+[[ $# -eq 0 ]] && groups=(syntax themes macos arch karabiner)
+for g in "${groups[@]}"; do "t_$g"; done
+
+echo
+if ((fails)); then printf '\e[31m%d check(s) failed\e[0m\n' "$fails"; exit 1; fi
+printf '\e[32mall checks passed\e[0m\n'
