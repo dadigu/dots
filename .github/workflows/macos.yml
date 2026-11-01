@@ -1,5 +1,5 @@
-# Real install on a macOS runner (Homebrew, hooks, zsh, nvim plugins), plus the bash 3.2
-# re-exec guard. macOS minutes count 10x on private repos, so this runs only when the files it
+# Real install on a macOS runner (Homebrew, hooks, zsh, nvim plugins), run with macOS's
+# /bin/bash 3.2. macOS minutes count 10x on private repos, so this runs only when the files it
 # tests change, or by hand (Actions → macos → Run workflow).
 name: macos
 
@@ -30,25 +30,23 @@ jobs:
       - name: Link the checkout to ~/dotfiles
         run: ln -sfn "$GITHUB_WORKSPACE/dotfiles" "$HOME/dotfiles"
 
-      - name: bash 3.2 re-runs dots under Homebrew bash
-        run: |
-          brew install bash
-          /bin/bash --version | head -1
-          /bin/bash ~/dotfiles/dots list
+      # Everything below runs with macOS's own /bin/bash (3.2), like on a fresh Mac
+      - name: dots setup
+        run: /bin/bash --version | head -1 && /bin/bash ~/dotfiles/dots setup </dev/null
 
       # GUI apps that need permissions (AeroSpace, sketchybar, Karabiner, Vivaldi) are only
       # linked below; everything else is installed for real.
       - name: dots install
         run: |
-          ~/dotfiles/dots install zsh git bat starship lazygit yazi superfile tuicr gh-dash \
+          /bin/bash ~/dotfiles/dots install zsh git bat starship lazygit yazi superfile tuicr gh-dash \
             herdr nvim ghostty surfingkeys macos </dev/null
 
       - name: dots link (GUI bundles)
-        run: ~/dotfiles/dots link aerospace sketchybar keyboard vivaldi
+        run: /bin/bash ~/dotfiles/dots link aerospace sketchybar keyboard vivaldi
 
       - name: dots status
         run: |
-          ~/dotfiles/dots status 2>&1 | tee status.txt
+          /bin/bash ~/dotfiles/dots status 2>&1 | tee status.txt
           ! grep -q '!' status.txt
 
       - name: Interactive zsh starts cleanly

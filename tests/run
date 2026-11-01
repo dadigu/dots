@@ -6,7 +6,7 @@
 #   tests/run              all checks
 #   tests/run syntax       one group: syntax | themes | macos | arch | karabiner
 #
-# Needs: bash 4+, zsh, python3 (3.11+), luac (5.4), git; npm for the karabiner group.
+# Needs (to run the tests themselves): bash 4+, zsh, python3 (3.11+), luac (5.4), git; npm for the karabiner group.
 set -Eeuo pipefail
 shopt -s nullglob globstar
 
@@ -99,7 +99,7 @@ make_stubs() { # $1 = dir, $2 = log
   mkdir -p "$1"
   local c
   for c in brew defaults killall open pgrep aerospace chsh sudo herdr gh nvim mise bun make npm \
-           ghostty sketchybar omarchy omarchy-theme-refresh omarchy-cmd-default-browser hyprctl \
+           ghostty sketchybar xcode-select omarchy omarchy-theme-refresh omarchy-cmd-default-browser hyprctl \
            systemctl xdg-settings fc-cache; do
     cat >"$1/$c" <<EOF
 #!/bin/bash
@@ -137,6 +137,11 @@ simulate() { # $1 = os
   local -a bundles; mapfile -t bundles < <(bundles_for "$os")
   local -a env=(env -i HOME="$home" USER="${USER:-runner}" TERM=xterm-256color PATH="$stubs:/usr/bin:/bin" DOTS_OS="$os" CI=1)
 
+  if "${env[@]}" "$ROOT/dots" setup </dev/null >"$WORK/setup-$os.log" 2>&1; then
+    pass "dots setup"
+  else
+    fail "dots setup failed for $os:"; tail -n 10 "$WORK/setup-$os.log" | sed 's/^/      /'
+  fi
   if "${env[@]}" "$ROOT/dots" install "${bundles[@]}" </dev/null >"$WORK/install-$os.log" 2>&1; then
     pass "dots install: ${#bundles[@]} $os bundles"
   else
