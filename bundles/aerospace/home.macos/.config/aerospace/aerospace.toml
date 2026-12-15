@@ -38,7 +38,7 @@ automatically-unhide-macos-hidden-apps = false
 [gaps]
 inner.horizontal = 6
 inner.vertical   = 6
-outer.top        = 38   # sketchybar
+outer.top        = [{ monitor.built-in = 6 }, 38]   # sketchybar (built-in: below the notch strip)
 outer.bottom     = 3
 outer.left       = 3
 outer.right      = 3
