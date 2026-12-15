@@ -1,6 +1,7 @@
-# tuicr: code review TUI (local diffs and GitHub PRs, vim keys). Theme "dots": on Omarchy it
-# links to the rendered Omarchy theme template; on macOS it's Catppuccin Macchiato (rendered
-# from the same template with tools/render-theme).
+# tuicr: code review TUI for local changes or `tuicr pr owner/repo#n`: side-by-side, vim keys,
+# `;` leader, typed comments (issue / suggestion / question / nit / praise), w toggles wrap.
+# Theme "dots": on Omarchy it links to the rendered Omarchy theme template; on macOS it's
+# Catppuccin Macchiato (rendered from the same template with tools/render-theme).
 
 DESCRIPTION="tuicr code review TUI, theme follows Omarchy"
 OS=(arch macos)

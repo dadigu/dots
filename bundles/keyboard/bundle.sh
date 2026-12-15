@@ -2,7 +2,8 @@
 #
 # Linux (keyd, system.arch/etc/keyd/default.conf):
 #   • Caps Lock → Escape
-#   • Hold Space → nav layer: h/j/k/l = arrows, d/u = PageDown/PageUp
+#   • Hold Space → nav layer: h/j/k/l = arrows, d/u = PageDown/PageUp (tap = space; a space
+#     typed mid-word is always a space)
 #   • Omarchy's Compose key moves from Caps Lock to Right Alt
 #   Edit default.conf, then: sudo keyd reload
 #   Panic escape if the keyboard misbehaves: Backspace + Escape + Enter

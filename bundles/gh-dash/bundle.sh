@@ -1,6 +1,7 @@
-# gh-dash: GitHub PR/issue dashboard (gh extension). Enter reviews a PR in tuicr,
-# Shift+Enter does the same in a new herdr tab; `d` shows the diff in diffnav.
-# Colors are ANSI numbers, so it follows the terminal (Omarchy) theme.
+# gh-dash: GitHub PR/issue dashboard (`gh dash`, a gh extension; also lazygit ctrl+g → l).
+# Sections: needs my review, my PRs, open PRs, my / assigned / involved issues.
+# Enter reviews a PR in tuicr, Shift+Enter does the same in a new herdr tab; `d` shows the
+# diff in diffnav. Colors are ANSI numbers, so it follows the terminal (Omarchy) theme.
 
 DESCRIPTION="gh-dash PR/issue dashboard (gh dash): tuicr reviews, diffnav diffs"
 OS=(arch macos)

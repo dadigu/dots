@@ -1,7 +1,12 @@
-# git: global git config, delta pager, per-folder identities, GitHub CLI
+# git: global git config, delta pager, per-folder identities, GitHub CLI.
 #
-# Identities (name/email) are never stored in this repo. `git-identity` writes
-# them to ~/.config/git/identity (+ identities/), which the tracked config includes.
+# Identities (name/email) are never stored in this repo. `git-identity` writes them to
+# ~/.config/git/identity (+ identities/), which the tracked config includes via includeIf:
+#   git-identity                   list identities
+#   git-identity setup             wizard: a default identity + any number of folders
+#   git-identity add ~/Work/acme   every repo under ~/Work/acme/ uses this identity
+#   git-identity which             identity in effect here
+# GitHub HTTPS auth goes through `gh` (gh auth login).
 
 DESCRIPTION="git config, delta pager, per-folder identities (git-identity), GitHub CLI"
 OS=(arch macos)

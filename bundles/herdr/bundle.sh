@@ -1,4 +1,9 @@
-# herdr: terminal workspace manager config + plugins.
+# herdr: terminal workspace manager config + plugins. Prefix ctrl+space, herdr's default keys
+# plus a few overrides; prefix+? lists every binding. Theme "terminal", so it follows the
+# terminal / Omarchy colors.
+#   plugins: herdr-splits (ctrl+h/j/k/l across herdr panes and nvim splits), sessionizer
+#   (prefix+f, needs bun), reviewr (prefix+i), plugin manager (prefix+p)
+#   popups: prefix+. dots repo in nvim, prefix+enter scratch shell, prefix+d gh-dash
 # config.toml, sounds/ and plugin settings (plugins/config/) are linked; the plugins themselves
 # install into ~/.config/herdr/plugins (not tracked).
 # After editing config.toml: herdr config check && herdr server reload-config

@@ -1,5 +1,7 @@
-# vivaldi: Vivaldi as the default browser. Its own settings are not tracked: Vivaldi Sync
-# (sign in once) carries bookmarks, passwords and settings between machines.
+# vivaldi: Vivaldi as the default browser, with proprietary codecs. On Linux,
+# ~/.config/vivaldi-stable.conf holds launch flags (native Wayland, gnome-libsecret passwords),
+# like Omarchy's chromium-flags.conf. Its own settings are not tracked: Vivaldi Sync (sign in
+# once) carries bookmarks, passwords and settings between machines.
 # Omarchy's web apps (Super+Shift+…) open in the default browser, Vivaldi included.
 
 DESCRIPTION="Vivaldi as default browser (native Wayland, proprietary codecs)"

@@ -1,6 +1,9 @@
-# yazi: terminal file manager. No theme file: yazi's default theme uses the terminal's
-# ANSI colors, so it follows the Omarchy theme.
-# `y` wrapper (aliases/yazi.zsh): q quits and cds the shell to yazi's directory, Q just quits.
+# yazi: terminal file manager, started with `y` (aliases/yazi.zsh): q quits and cds the shell
+# to yazi's directory, Q just quits. Hidden files shown, sizes in the list, directories first;
+# g q goes to the dots repo, ctrl+p previews in Quick Look (macOS). No theme file: yazi's
+# default theme uses the terminal's ANSI colors, so it follows the Omarchy theme.
+# Installs the preview helpers (ffmpeg, 7zip, poppler, resvg, imagemagick). Only yazi.toml and
+# keymap.toml are tracked; `ya pkg` writes next to them.
 
 DESCRIPTION="yazi file manager (y): previews, q = quit + cd, theme follows the terminal"
 OS=(arch macos)

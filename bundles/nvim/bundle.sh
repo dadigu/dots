@@ -1,5 +1,10 @@
-# nvim: LazyVim config. On Omarchy it follows the system theme and reuses the
-# integration pieces shipped in the omarchy-nvim package (see lua/plugins/omarchy.lua).
+# nvim: LazyVim config, shared between Linux and macOS.
+#   Omarchy: follows the system theme. lua/plugins/theme.lua links to the current Omarchy theme
+#     (gitignored); lua/plugins/omarchy.lua loads Omarchy's theme plugins, live theme reload,
+#     clipboard provider and transparency from the omarchy-nvim package.
+#   Elsewhere: Catppuccin Macchiato, transparent.
+#   ctrl+h/j/k/l moves across nvim splits and herdr panes (herdr-splits.nvim; in the Herdr app,
+#   the dx-nav mod).
 
 DESCRIPTION="Neovim (LazyVim) config; follows the Omarchy theme"
 OS=(arch macos)

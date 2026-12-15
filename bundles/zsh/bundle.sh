@@ -1,6 +1,10 @@
-# zsh: shell config with autosuggestions, syntax highlighting, vi-mode,
-# fzf/zoxide/starship/mise integrations, a small core of aliases, and "parked"
-# aliases/functions you can enable one at a time (run: parked).
+# zsh: login shell with autosuggestions, syntax highlighting, vi-mode and fzf / zoxide (`cd`) /
+# starship / mise. Config lives in ~/.config/zsh (ZDOTDIR); history and caches in
+# ~/.local/state/zsh and ~/.cache/zsh, outside the repo.
+#   aliases/*.zsh       always on
+#   parked/*.zsh        off until enabled: `parked` browses them with fzf, Enter toggles;
+#                       enabled names are saved in parked/enabled
+#   os/<os>.zsh         per-OS env, plugin paths and completions
 
 DESCRIPTION="zsh + plugins, core aliases, parked aliases (parked), login shell"
 OS=(arch macos)
