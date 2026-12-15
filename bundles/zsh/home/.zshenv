@@ -27,4 +27,6 @@ fi
 
 typeset -U path                            # no duplicate PATH entries
 path=("$HOME/.local/bin" $path)
+# bun global installs (bun add -g): ~/.bun/bin, or under XDG_CACHE_HOME when that is set
+for _d in $XDG_CACHE_HOME/.bun/bin $HOME/.bun/bin; do [[ -d $_d ]] && path=($_d $path); done; unset _d
 [[ -r "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
