@@ -1,4 +1,4 @@
-# Core: always on
+# Core
 
 alias src='source $ZDOTDIR/.zshrc'
 alias c='clear'
@@ -16,3 +16,7 @@ if (( $+commands[eza] )); then
 fi
 
 alias grep='grep --color'
+
+alias please='sudo $(fc -ln -1)'   # rerun the previous command with sudo
+alias weather='curl -4 "https://wttr.in/?M"'
+alias dot='cd $DOTFILES_PATH'

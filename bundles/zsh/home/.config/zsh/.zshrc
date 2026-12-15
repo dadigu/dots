@@ -5,8 +5,7 @@
 #   options, history, completion
 #   plugins + integrations (vi-mode first, syntax highlighting last)
 #   keybindings
-#   aliases/*.zsh    always on
-#   parked/*.zsh     only what's listed in parked/enabled (browse with: parked)
+#   aliases/*.zsh    this bundle's core, plus one file per installed bundle that has aliases
 
 # ── OS specifics ─────────────────────────────────────────────────────────────
 case $OSTYPE in
@@ -75,7 +74,6 @@ bindkey -M menuselect 'j' vi-down-line-or-history
 # ── Aliases + functions ──────────────────────────────────────────────────────
 for _f in $ZDOTDIR/aliases/*.zsh(N); do source $_f; done
 unset _f
-source $ZDOTDIR/lib/parked.zsh
 
 # Syntax highlighting must be last
 _plugin zsh-syntax-highlighting zsh-syntax-highlighting.zsh

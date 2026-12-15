@@ -1,4 +1,4 @@
-# fzf: always on
+# fzf
 
 # Previews for the built-in widgets: Ctrl-T → file via bat, Alt-C → dir tree via eza
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
@@ -20,18 +20,3 @@ fzfalias() {
   print -z -- "${selected%%$'\t'*}"
 }
 alias ag='fzfalias'
-
-# Cheatsheet menu
-cs() {
-  local -a items=(
-    "alias|Search active aliases|fzfalias"
-    "parked|Browse parked aliases/functions|parked"
-  )
-  local selection
-  selection=$(printf '%s\n' "${items[@]}" | awk -F'|' '{printf "%-10s %s\n", $1, $2}' |
-    fzf --height="~40%" --layout=reverse --prompt="Choose: " --border) || return
-  local key=${selection%% *} item
-  for item in $items; do
-    [[ ${item%%|*} == $key ]] && { ${item##*|}; return }
-  done
-}
