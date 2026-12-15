@@ -19,10 +19,16 @@ pass() { printf '  \e[32m✓\e[0m %s\n' "$*"; }
 fail() { printf '  \e[31m✗\e[0m %s\n' "$*"; fails=$((fails + 1)); }
 group() { printf '\n\e[1m%s\e[0m\n' "$*"; }
 
-bundles_for() { # $1 = os → bundles that support it
-  local b
+bundles_for() { # $1 = os → bundles that support it; one that conflicts with an earlier one gets an "alt " prefix
+  local b name picked=" "
   for b in "$ROOT"/bundles/*/; do
-    (OS=(); source "$b/bundle.sh"; [[ ${#OS[@]} -eq 0 || " ${OS[*]} " == *" $1 "* ]]) && basename "$b"
+    name="$(basename "$b")"
+    (OS=(); source "$b/bundle.sh"; [[ ${#OS[@]} -eq 0 || " ${OS[*]} " == *" $1 "* ]]) || continue
+    if (CONFLICTS=(); source "$b/bundle.sh"; for c in "${CONFLICTS[@]}"; do [[ "$picked" == *" $c "* ]] && exit 0; done; exit 1); then
+      echo "alt $name"
+    else
+      echo "$name"; picked+="$name "
+    fi
   done
 }
 
@@ -162,7 +168,10 @@ simulate() { # $1 = os
     echo 'theme = omarchy' >"$home/.config/ghostty/config"
   fi
   untracked >"$WORK/untracked-before"
-  local -a bundles; mapfile -t bundles < <(bundles_for "$os")
+  local -a bundles alts; local line
+  while IFS= read -r line; do
+    if [[ "$line" == "alt "* ]]; then alts+=("${line#alt }"); else bundles+=("$line"); fi
+  done < <(bundles_for "$os")
   local -a env=(env -i HOME="$home" USER="${USER:-runner}" TERM=xterm-256color PATH="$stubs:/usr/bin:/bin" DOTS_OS="$os" DOTS_SYSROOT="$WORK/sysroot-$os" CI=1)
   # Packages are stubbed, so zsh's plugins only exist if this host has them (an Arch machine)
   [[ -d /usr/share/zsh/plugins/zsh-autosuggestions ]] || env+=(DOTS_SKIP_ZSH_CHECK=1)
@@ -203,6 +212,15 @@ simulate() { # $1 = os
     if [[ -z "$left" ]]; then pass "dots remove: no links left"; else fail "links left after remove: $left"; fi
   else
     fail "dots remove failed for $os:"; tail -n 10 "$WORK/remove-$os.log" | sed 's/^/      /'
+  fi
+
+  # Bundles that conflict with one above (e.g. yabai vs aerospace) install on their own
+  ((${#alts[@]})) || return 0
+  if "${env[@]}" "$ROOT/dots" install "${alts[@]}" </dev/null >"$WORK/install-alt-$os.log" 2>&1 \
+     && "${env[@]}" "$ROOT/dots" remove "${alts[@]}" </dev/null >>"$WORK/install-alt-$os.log" 2>&1; then
+    pass "dots install + remove on their own: ${alts[*]}"
+  else
+    fail "alternative bundles failed for $os:"; tail -n 15 "$WORK/install-alt-$os.log" | sed 's/^/      /'
   fi
 }
 
