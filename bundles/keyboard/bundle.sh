@@ -12,6 +12,9 @@
 #   • Hold Space → the same nav layer
 #   Edit karabiner/src/*.ts, then: dots install keyboard (or `npm run build` in karabiner/).
 #   The build writes ~/.config/karabiner/karabiner.json (Karabiner's own file, not tracked).
+#   • US-Icelandic layout (keylayout/): US ISO where Option types á é í ó ú ý ð æ þ ö directly.
+#     Edit keylayout/generate.py, then: dots install keyboard. macOS ignores symlinked layouts,
+#     so it's copied to ~/Library/Keyboard Layouts/; a new layout shows up after a re-login.
 
 DESCRIPTION="Caps→Esc, hold-Space nav layer (keyd on Linux, Karabiner on macOS)"
 OS=(arch macos)
@@ -21,7 +24,7 @@ PACKAGES_CASK=(karabiner-elements)
 on_install() {
   case "$DOT_OS" in
     arch)  keyd_setup ;;
-    macos) karabiner_build ;;
+    macos) keylayout_install; karabiner_build ;;
   esac
 }
 
@@ -42,6 +45,15 @@ keyd_setup() {
   ok "keyd running with $(readlink -f /etc/keyd/default.conf)"
 
   hypr_reload || true
+}
+
+keylayout_install() {
+  local dest="$HOME/Library/Keyboard Layouts"
+  python3 "$BUNDLE_DIR/keylayout/generate.py"
+  mkdir -p "$dest"
+  rm -f "$dest/US-Icelandic.keylayout"
+  cp "$BUNDLE_DIR/keylayout/US-Icelandic.keylayout" "$dest/"
+  ok "US-Icelandic layout installed (pick it in System Settings → Keyboard → Input Sources)"
 }
 
 karabiner_build() {
