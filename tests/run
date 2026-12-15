@@ -4,7 +4,7 @@
 # logged, so every bundle's hooks run end to end.
 #
 #   tests/run              all checks
-#   tests/run syntax       one group: syntax | themes | docs | macos | arch | karabiner
+#   tests/run syntax       one group: syntax | themes | docs | profiles | macos | arch | karabiner
 #
 # Needs (to run the tests themselves): bash 4+, zsh, python3 (3.11+), luac (5.4), git; npm for the karabiner group.
 set -Eeuo pipefail
@@ -103,13 +103,29 @@ t_docs() {
   fi
 }
 
+t_profiles() {
+  group "Profiles"
+  local f name os b bad
+  for f in "$ROOT"/profiles/*; do
+    name="$(basename "$f")"
+    case "$name" in mac) os=macos ;; omarchy) os=arch ;; *) os="" ;; esac
+    bad=""
+    for b in $(sed 's/#.*//' "$f"); do
+      if [[ ! -f "$ROOT/bundles/$b/bundle.sh" ]]; then bad+=" $b(missing)"
+      elif [[ -n "$os" ]] && grep -q '^OS=' "$ROOT/bundles/$b/bundle.sh" && ! grep -qE "^OS=\(.*\b$os\b" "$ROOT/bundles/$b/bundle.sh"; then bad+=" $b(not $os)"
+      fi
+    done
+    [[ -z "$bad" ]] && pass "profile $name: every bundle exists${os:+ and supports $os}" || fail "profile $name:$bad"
+  done
+}
+
 # ── simulated installs ───────────────────────────────────────────────────────
 make_stubs() { # $1 = dir, $2 = log
   mkdir -p "$1"
   local c
   for c in brew defaults killall open pgrep aerospace chsh herdr gh nvim mise bun make npm \
            ghostty sketchybar xcode-select omarchy omarchy-theme-refresh omarchy-cmd-default-browser hyprctl \
-           systemctl xdg-settings fc-cache yay paru pacman; do
+           systemctl usermod xdg-settings fc-cache yay paru pacman; do
     cat >"$1/$c" <<EOF
 #!/bin/bash
 echo "$c \$*" >>"$2"
@@ -211,8 +227,8 @@ t_karabiner() {
   fi
 }
 
-groups=("${@:-syntax themes docs macos arch karabiner}")
-[[ $# -eq 0 ]] && groups=(syntax themes docs macos arch karabiner)
+groups=("${@:-syntax themes docs profiles macos arch karabiner}")
+[[ $# -eq 0 ]] && groups=(syntax themes docs profiles macos arch karabiner)
 for g in "${groups[@]}"; do "t_$g"; done
 
 echo
