@@ -33,7 +33,8 @@
 	enabled = true           # Record and reuse conflict resolutions
 	autoupdate = true        # Apply stored conflict resolutions automatically
 
-# delta pager. Colors come from BAT_THEME (Omarchy sets it to "ansi", so it follows the theme)
+# delta pager. On Omarchy colors come from BAT_THEME=ansi, so they follow the theme; on macOS
+# ~/.config/git/theme (included at the end) sets Catppuccin Macchiato
 [core]
 	pager = delta
 [interactive]
@@ -49,3 +50,6 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !gh auth git-credential
+
+[include]
+	path = ~/.config/git/theme       # delta colors on macOS; missing on Omarchy, which git ignores
