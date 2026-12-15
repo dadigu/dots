@@ -1,8 +1,10 @@
 # lazygit config, managed by dots (bundles/lazygit).
 # Reference: /usr/share/doc/lazygit/Config.md (or `lazygit --help`).
 gui:
+  nerdFontsVersion: "3"
   # Named ANSI colors only, so lazygit follows the terminal (Omarchy) theme.
   # Anything not set here uses lazygit's defaults, which are ANSI too.
+  # On macOS theme.yml (Catppuccin Macchiato) is loaded on top, via LG_CONFIG_FILE.
   theme:
     activeBorderColor:
       - yellow

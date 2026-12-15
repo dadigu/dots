@@ -1,0 +1,32 @@
+# Catppuccin Macchiato for lazygit on macOS, loaded on top of config.yml (LG_CONFIG_FILE).
+gui:
+  theme:
+    activeBorderColor:
+      - '#f5a97f'
+      - bold
+    inactiveBorderColor:
+      - '#a5adcb'
+    optionsTextColor:
+      - '#8aadf4'
+    selectedLineBgColor:
+      - '#363a4f'
+    cherryPickedCommitBgColor:
+      - '#494d64'
+    cherryPickedCommitFgColor:
+      - '#f5a97f'
+    unstagedChangesColor:
+      - '#ed8796'
+    defaultFgColor:
+      - '#cad3f5'
+    searchingActiveBorderColor:
+      - '#eed49f'
+    authorColors:
+      '*': '#b7bdf8'
+    branchColorPatterns:
+      '^conflicts/': '#ed8796'
+      '^hotfix/': '#ee99a0'
+      '^feature/': '#7dc4e4'
+      '^bugfix/': '#eed49f'
+      '^chore/': '#8aadf4'
+      '^release/': '#a6da95'
+      '^adhoc/': '#f5bde6'
