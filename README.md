@@ -77,6 +77,7 @@ change it.
 | [vicinae](bundles/vicinae/bundle.sh) | Vicinae launcher (Super+Space), clipboard (Alt+`), Omarchy theme + font | Linux |
 | [vimma](bundles/vimma/bundle.sh) | Vimma browser config | macOS |
 | [vivaldi](bundles/vivaldi/bundle.sh) | Vivaldi as default browser (native Wayland, proprietary codecs) | macOS · Linux |
+| [yabai](bundles/yabai/bundle.sh) | yabai tiling WM + skhd hotkeys (fallback for AeroSpace) | macOS |
 | [yazi](bundles/yazi/bundle.sh) | yazi file manager (y): previews, q = quit + cd, theme follows the terminal | macOS · Linux |
 | [zsh](bundles/zsh/bundle.sh) | zsh + plugins (autosuggestions, highlighting, vi-mode), core aliases, login shell | macOS · Linux |
 <!-- bundles:end -->

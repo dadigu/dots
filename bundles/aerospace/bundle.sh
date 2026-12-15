@@ -8,6 +8,7 @@ DESCRIPTION="AeroSpace tiling WM on Alt, window borders, focus follows mouse (Au
 OS=(macos)
 PACKAGES_BREW=(FelixKratz/formulae/borders dimentium/autoraise/autoraise)
 PACKAGES_CASK=(nikitabobko/tap/aerospace)
+CONFLICTS=(yabai)
 
 on_install() {
   if pgrep -x AeroSpace >/dev/null; then
