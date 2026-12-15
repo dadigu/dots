@@ -21,6 +21,7 @@ TILDE="~"   # for ${path/#$HOME/$TILDE}: a literal \~ there keeps the backslash 
 
 DOT_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 BUNDLES_DIR="$DOT_ROOT/bundles"
+PROFILES_DIR="$DOT_ROOT/profiles"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dots"
 INSTALLED_FILE="$STATE_DIR/installed"
 BACKUP_DIR="$STATE_DIR/backups"
@@ -374,8 +375,30 @@ sudo_preflight() { # $@ = bundles
   sudo -v || die "sudo authentication failed"
 }
 
+# Print the bundle names in the arguments, one per line; @name expands to profiles/<name>
+# (one bundle per line, # comments allowed).
+expand_profiles() {
+  local a line
+  for a in "$@"; do
+    if [[ "$a" == @* ]]; then
+      [[ -f "$PROFILES_DIR/${a#@}" ]] || die "no such profile: ${a#@} (see profiles/)"
+      while IFS= read -r line || [[ -n "$line" ]]; do
+        line="${line%%#*}"; line="${line//[[:space:]]/}"
+        [[ -n "$line" ]] && echo "$line"
+      done <"$PROFILES_DIR/${a#@}"
+    else
+      echo "$a"
+    fi
+  done
+}
+
 cmd_install() {
-  (($#)) || die "usage: dots install <bundle>..."
+  (($#)) || die "usage: dots install <bundle|@profile>..."
+  local a
+  for a in "$@"; do
+    [[ "$a" != @* || -f "$PROFILES_DIR/${a#@}" ]] || die "no such profile: ${a#@} (see profiles/)"
+  done
+  set -- $(expand_profiles "$@")
   sudo_preflight "$@"
   local b; for b in "$@"; do install_one "$b"; done
 }
@@ -445,6 +468,7 @@ ${c_bold}dots${c_off}: bundle-based dotfiles (repo: ${DOT_ROOT/#$HOME/$TILDE}, o
   dots setup                 prepare a fresh machine (macOS: Command Line Tools, Homebrew)
   dots list                  show bundles (● = installed)
   dots install <bundle>...   install packages, symlink config, run setup
+  dots install @<profile>    install every bundle listed in profiles/<profile>
   dots link [bundle]...      (re)create symlinks only (default: all installed)
   dots remove <bundle>...    run teardown and remove symlinks (packages stay)
   dots status                verify links of installed bundles
