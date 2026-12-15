@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Move or resize the focused window, tiled or floating.
+#
+#   win move left|down|up|right
+#   win resize left|down|up|right [step]
+set -euo pipefail
+exec 2>>"${TMPDIR:-/tmp}/aerospace-win.log"
+
+action=${1:?move|resize}
+
+dir=${2:?left|down|up|right}
+step=${3:-50}
+
+# Prints "<at right edge> <at bottom edge>" (1/0) for the focused window,
+# against the usable area of the screen it's on.
+screen_edges() {
+  osascript -l JavaScript - <<'JXA'
+ObjC.import("AppKit")
+const proc = Application("System Events").applicationProcesses.whose({ frontmost: true })[0]
+const [x, y] = proc.windows[0].position()
+const [w, h] = proc.windows[0].size()
+const screens = $.NSScreen.screens
+const mainHeight = screens.objectAtIndex(0).frame.size.height
+let out = "0 0"
+for (let i = 0; i < screens.count; i++) {
+  const f = screens.objectAtIndex(i).visibleFrame
+  const left = f.origin.x
+  const top = mainHeight - (f.origin.y + f.size.height) // AppKit counts from the bottom
+  const right = left + f.size.width
+  const bottom = top + f.size.height
+  const cx = x + w / 2, cy = y + h / 2
+  if (cx >= left && cx < right && cy >= top && cy < bottom) {
+    out = (right - (x + w) < 20 ? "1" : "0") + " " + (bottom - (y + h) < 20 ? "1" : "0")
+  }
+}
+out
+JXA
+}
+
+layout=$(aerospace list-windows --focused --format '%{window-layout}' 2>/dev/null || true)
+
+if [[ $layout != floating ]]; then
+  case $action in
+    move) exec aerospace move "$dir" --boundaries all-monitors-outer-frame ;;
+    resize)
+      read -r at_right at_bottom < <(screen_edges)
+      grow=+ shrink=-
+      case $dir in
+        left | right) [[ $at_right == 1 ]] && grow=- shrink=+ ;;
+        up | down) [[ $at_bottom == 1 ]] && grow=- shrink=+ ;;
+      esac
+      case $dir in
+        left) exec aerospace resize width "$shrink$step" ;;
+        right) exec aerospace resize width "$grow$step" ;;
+        up) exec aerospace resize height "$shrink$step" ;;
+        down) exec aerospace resize height "$grow$step" ;;
+      esac ;;
+  esac
+fi
+
+dx=0 dy=0
+case $dir in
+  left) dx=-$step ;; right) dx=$step ;; up) dy=-$step ;; down) dy=$step ;;
+esac
+prop=position
+[[ $action == resize ]] && prop=size
+
+osascript - "$prop" "$dx" "$dy" <<'APPLESCRIPT' >/dev/null
+on run {what, dx, dy}
+  tell application "System Events"
+    set w to front window of (first application process whose frontmost is true)
+    if what is "size" then
+      set {a, b} to size of w
+      set size of w to {a + dx, b + dy}
+    else
+      set {a, b} to position of w
+      set position of w to {a + dx, b + dy}
+    end if
+  end tell
+end run
+APPLESCRIPT

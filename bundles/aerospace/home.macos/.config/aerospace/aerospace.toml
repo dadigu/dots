@@ -1,148 +1,64 @@
-# AeroSpace config, managed by dots (bundles/aerospace).
-# Docs: https://nikitabobko.github.io/AeroSpace/guide · commands: https://nikitabobko.github.io/AeroSpace/commands
-#
-# Mirrors Hyprland on Omarchy (hypr bundle + Omarchy defaults), Left Alt instead of Super:
-#   alt-h/j/k/l            focus                 alt-shift-h/j/k/l     move window
-#   alt-1..9               workspace             alt-shift-1..9        move window there (and follow)
-#   alt-tab / shift-tab    next / prev workspace alt-ctrl-tab          former workspace
-#   alt-n / alt-p          next / prev window    alt-y                 tiles <-> accordion (≈ monocle)
-#   alt-r                  toggle split          alt-m                 fill the workspace (full width)
-#   alt-f                  native fullscreen     alt-t                 float / tile
-#   alt-w                  close window          alt-arrows            resize (50px)
-#   alt-minus / alt-equal  shrink / grow         alt-shift-ctrl-arrows move workspace to monitor
-#   alt-enter              terminal              alt-shift-<letter>    apps, same letters as Omarchy
-#   alt-shift-semicolon    service mode (reload, reset layout, join windows)
+config-version = 2
 
+# ----- Startup -------------------------------------------------------------
 start-at-login = true
+
 after-login-command = []
+
 after-startup-command = [
-  'exec-and-forget borders active_color=0xff8aadf4 inactive_color=0x00494d64 width=4.0',
+  'exec-and-forget borders active_color=0xffc499df inactive_color=0x00494d64 width=4.0',
   'exec-and-forget sketchybar --reload',
+  'exec-and-forget pgrep -x AutoRaise >/dev/null || /opt/homebrew/bin/AutoRaise',
 ]
 
-# Tell sketchybar which workspace is focused (items/aerospace.lua)
 exec-on-workspace-change = ['/bin/bash', '-c',
   'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
 ]
 
+
+# ----- Layout --------------------------------------------------------------
 default-root-container-layout = 'tiles'
 default-root-container-orientation = 'auto'
+
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
+
 accordion-padding = 0
+
+persistent-workspaces = ['1', '2', '3', '4', '5', '6']
+
+
+# ----- Mouse / focus -------------------------------------------------------
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
 automatically-unhide-macos-hidden-apps = false
 
+
+# ----- Gaps ----------------------------------------------------------------
 [gaps]
 inner.horizontal = 6
 inner.vertical   = 6
-outer.top        = 38   # room for sketchybar
+outer.top        = 38   # sketchybar
 outer.bottom     = 3
 outer.left       = 3
 outer.right      = 3
 
+
 [key-mapping]
 preset = 'qwerty'
 
-[mode.main.binding]
-# Focus and move (Super+hjkl / Super+Shift+hjkl)
-alt-h = 'focus left  --boundaries all-monitors-outer-frame'
-alt-j = 'focus down  --boundaries all-monitors-outer-frame'
-alt-k = 'focus up    --boundaries all-monitors-outer-frame'
-alt-l = 'focus right --boundaries all-monitors-outer-frame'
-alt-shift-h = 'move left'
-alt-shift-j = 'move down'
-alt-shift-k = 'move up'
-alt-shift-l = 'move right'
 
-# Next / previous window on the workspace (Super+N/P); cycles the accordion like monocle
-alt-n = 'focus --boundaries-action wrap-around-the-workspace dfs-next'
-alt-p = 'focus --boundaries-action wrap-around-the-workspace dfs-prev'
+# ----- Floating apps -------------------------------------------------------
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = ['layout floating']
 
-# Layout (Super+Y, Super+R, Super+M, Super+F, Super+T, Super+W)
-alt-y = 'layout tiles accordion'
-alt-r = 'layout horizontal vertical'
-alt-m = 'fullscreen'
-alt-f = 'macos-native-fullscreen'
-alt-t = 'layout floating tiling'
-alt-w = 'close'
-
-# Resize (Super+arrows, Super+minus/equal)
-alt-left  = 'resize width -50'
-alt-right = 'resize width +50'
-alt-up    = 'resize height -50'
-alt-down  = 'resize height +50'
-alt-minus = 'resize smart -50'
-alt-equal = 'resize smart +50'
-
-# Workspaces (Super+1..9, Super+Shift+1..9, Super+Tab, Super+Shift+Tab, Super+Ctrl+Tab)
-alt-1 = 'workspace 1'
-alt-2 = 'workspace 2'
-alt-3 = 'workspace 3'
-alt-4 = 'workspace 4'
-alt-5 = 'workspace 5'
-alt-6 = 'workspace 6'
-alt-7 = 'workspace 7'
-alt-8 = 'workspace 8'
-alt-9 = 'workspace 9'
-alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
-alt-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
-alt-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
-alt-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
-alt-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
-alt-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
-alt-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
-alt-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
-alt-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
-alt-tab       = 'workspace --wrap-around next'
-alt-shift-tab = 'workspace --wrap-around prev'
-alt-ctrl-tab  = 'workspace-back-and-forth'
-
-# Monitors (Super+Shift+Alt+arrows moves the workspace; Ctrl+Alt+Tab focuses the next monitor)
-alt-shift-ctrl-left  = 'move-workspace-to-monitor --wrap-around prev'
-alt-shift-ctrl-right = 'move-workspace-to-monitor --wrap-around next'
-ctrl-alt-tab         = 'focus-monitor --wrap-around next'
-
-# Apps (Super+Return, Super+Shift+<letter>)
-alt-enter       = 'exec-and-forget open -na Ghostty'
-alt-shift-b     = 'exec-and-forget open -a Vivaldi'
-alt-shift-c     = 'exec-and-forget open -a Calendar'
-alt-shift-f     = 'exec-and-forget open -a Finder'
-alt-shift-m     = 'exec-and-forget open -a Spotify'
-alt-shift-o     = 'exec-and-forget open -a Obsidian'
-alt-shift-g     = 'exec-and-forget open -a Ferdium'
-alt-shift-slash = 'exec-and-forget open -a 1Password'
-alt-shift-v     = 'exec-and-forget open -a "Visual Studio Code"'
-
-alt-shift-semicolon = 'mode service'
-
-[mode.service.binding]
-esc       = ['reload-config', 'mode main']
-r         = ['flatten-workspace-tree', 'mode main']   # reset the layout
-f         = ['layout floating tiling', 'mode main']
-backspace = ['close-all-windows-but-current', 'mode main']
-alt-shift-h = ['join-with left',  'mode main']
-alt-shift-j = ['join-with down',  'mode main']
-alt-shift-k = ['join-with up',    'mode main']
-alt-shift-l = ['join-with right', 'mode main']
-
-# Workspaces per monitor; keep in sync with items/aerospace.lua in the sketchybar bundle.
-# Monitor names: `aerospace list-monitors`. Unknown names fall back to the next pattern.
-[workspace-to-monitor-force-assignment]
-1 = ['main']
-2 = ['main']
-3 = ['LF27T35 (2)', 'secondary']
-4 = ['LF27T35 (2)', 'secondary']
-5 = ['LF27T35 (1)', 'secondary']
-6 = ['LF27T35 (1)', 'secondary']
-
-# Apps that float instead of tiling
 [[on-window-detected]]
 if.app-id = 'com.apple.iCal'
 run = ['layout floating']
 
 [[on-window-detected]]
-if.app-id = 'com.apple.MobileSMS'   # Messages
+if.app-id = 'com.apple.MobileSMS'
 run = ['layout floating']
 
 [[on-window-detected]]
@@ -154,15 +70,11 @@ if.app-id = 'com.apple.weather'
 run = ['layout floating']
 
 [[on-window-detected]]
-if.app-id = 'com.apple.systempreferences'   # System Settings
+if.app-id = 'com.apple.systempreferences'
 run = ['layout floating']
 
 [[on-window-detected]]
 if.app-id = 'com.raycast.macos'
-run = ['layout floating']
-
-[[on-window-detected]]
-if.app-id = 'com.1password.1password'
 run = ['layout floating']
 
 [[on-window-detected]]
@@ -186,13 +98,151 @@ if.app-name-regex-substring = 'Leader Key'
 run = ['layout floating']
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'Logi'   # Logi Options+ etc.
-run = ['layout floating']
-
-[[on-window-detected]]
-if.app-id = 'com.anthropic.claudefordesktop'
+if.app-name-regex-substring = 'Logi'
 run = ['layout floating']
 
 [[on-window-detected]]
 if.app-id = 'pl.maketheweb.cleanshotx'
 run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+if.window-title-regex-substring = 'lazybrew'
+run = ['layout floating']
+
+
+# ===========================================================================
+# Main mode
+# ===========================================================================
+[mode.main.binding]
+
+# --- Layout ----------------------------------------------------------------
+alt-t      = 'layout tiles accordion'
+alt-s      = 'layout horizontal vertical'
+
+# --- Workspaces ------------------------------------------------------------
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8'
+alt-shift-9 = 'move-node-to-workspace 9'
+
+ctrl-alt-c = 'exec-and-forget ~/.config/aerospace/bin/ws new'
+ctrl-alt-d = 'exec-and-forget ~/.config/aerospace/bin/ws close'
+
+alt-tab       = 'workspace --wrap-around next'
+alt-shift-tab = 'workspace --wrap-around prev'
+ctrl-alt-w    = 'move-workspace-to-monitor --wrap-around next'
+
+# --- Focus -----------------------------------------------------------------
+alt-h = 'focus left  --boundaries all-monitors-outer-frame'
+alt-j = 'focus down  --boundaries all-monitors-outer-frame'
+alt-k = 'focus up    --boundaries all-monitors-outer-frame'
+alt-l = 'focus right --boundaries all-monitors-outer-frame'
+
+alt-n = 'focus --wrap-around dfs-next'
+alt-p = 'focus --wrap-around dfs-prev'
+
+alt-shift-n = 'focus-monitor --wrap-around next'
+alt-shift-p = 'focus-monitor --wrap-around prev'
+
+# --- Move ------------------------------------------------------------------
+alt-shift-h = 'exec-and-forget ~/.config/aerospace/bin/win move left'
+alt-shift-j = 'exec-and-forget ~/.config/aerospace/bin/win move down'
+alt-shift-k = 'exec-and-forget ~/.config/aerospace/bin/win move up'
+alt-shift-l = 'exec-and-forget ~/.config/aerospace/bin/win move right'
+
+# --- Resize ----------------------------------------------------------------
+ctrl-alt-h = 'exec-and-forget ~/.config/aerospace/bin/win resize left'
+ctrl-alt-l = 'exec-and-forget ~/.config/aerospace/bin/win resize right'
+ctrl-alt-j = 'exec-and-forget ~/.config/aerospace/bin/win resize down'
+ctrl-alt-k = 'exec-and-forget ~/.config/aerospace/bin/win resize up'
+alt-up     = 'resize smart +50'
+alt-down   = 'resize smart -50'
+alt-0      = 'balance-sizes'
+
+# --- Float / fullscreen ----------------------------------------------------
+alt-space = 'layout floating tiling'
+alt-m     = 'fullscreen'
+alt-f     = 'fullscreen'
+
+# --- Apps ------------------------------------------------------------------
+alt-enter       = '''exec-and-forget osascript -e 'if application "Ghostty" is running then' -e 'tell application "Ghostty" to new window' -e 'end if' -e 'tell application "Ghostty" to activate' '''
+alt-shift-enter = 'exec-and-forget open -a Herdr'
+alt-shift-b     = 'exec-and-forget ~/.local/bin/open-default-browser'
+alt-shift-v     = 'exec-and-forget open -a Zed'
+alt-shift-g     = 'exec-and-forget open -a Ferdium'
+alt-shift-m     = 'exec-and-forget open -a Spotify'
+alt-shift-f     = 'exec-and-forget open -a Figma'
+alt-shift-c     = 'exec-and-forget open -a Calendar'
+
+# --- Modes -----------------------------------------------------------------
+ctrl-alt-r  = 'reload-config'
+alt-shift-s = ['mode service', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=service']
+alt-r       = ['mode resize', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=resize']
+
+
+# ===========================================================================
+# Service mode: one key, then back to main
+# ===========================================================================
+[mode.service.binding]
+esc   = ['reload-config', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+r     = ['flatten-workspace-tree', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+f     = ['layout floating tiling', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+enter = ['fullscreen', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+# backspace = ['close-all-windows-but-current', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+
+h = ['join-with left',  'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+j = ['join-with down',  'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+k = ['join-with up',    'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+l = ['join-with right', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+
+
+# ===========================================================================
+# Resize mode: stays on until esc / enter
+# ===========================================================================
+[mode.resize.binding]
+h       = 'exec-and-forget ~/.config/aerospace/bin/win resize left'
+j       = 'exec-and-forget ~/.config/aerospace/bin/win resize down'
+k       = 'exec-and-forget ~/.config/aerospace/bin/win resize up'
+l       = 'exec-and-forget ~/.config/aerospace/bin/win resize right'
+shift-h = 'exec-and-forget ~/.config/aerospace/bin/win resize left 10'
+shift-j = 'exec-and-forget ~/.config/aerospace/bin/win resize down 10'
+shift-k = 'exec-and-forget ~/.config/aerospace/bin/win resize up 10'
+shift-l = 'exec-and-forget ~/.config/aerospace/bin/win resize right 10'
+0       = 'balance-sizes'
+f       = 'fullscreen'
+esc     = ['mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+enter   = ['mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+
+
+# ===========================================================================
+# Workspace → monitor
+# A number is the monitor's position from the left; anything else is a regex
+# on the name from `aerospace list-monitors`. First match wins.
+#
+#   home   DELL U2723QE (1)  1 2 3     work   laptop  1 2
+#          DELL U2723QE (2)  4 5 6            middle  3 4
+#                                             right   5 6
+# ===========================================================================
+[workspace-to-monitor-force-assignment]
+1 = ['1']
+2 = ['1']
+3 = ['^DELL U2723QE \(1\)$', '2']
+4 = ['2']
+5 = ['3', '2']
+6 = ['3', '2']

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#   ws new      go to the first free workspace (7-9) on this monitor
+#   ws close    move this workspace's windows to the previous one and leave it
+set -euo pipefail
+
+FIXED=6
+LAST=9
+
+case ${1:?new|close} in
+  new)
+    existing=" $(aerospace list-workspaces --all | tr '\n' ' ') "
+    for ((i = FIXED + 1; i <= LAST; i++)); do
+      if [[ $existing != *" $i "* ]]; then
+        exec aerospace workspace "$i"
+      fi
+    done
+    ;;
+  close)
+    current=$(aerospace list-workspaces --focused)
+    [[ $current =~ ^[0-9]+$ ]] && ((current <= FIXED)) && exit 0
+    others=$(aerospace list-workspaces --monitor focused)
+    target=$(awk -v c="$current" '$0 == c { print p; exit } { p = $0 }' <<<"$others")
+    [[ -z $target ]] && target=$(grep -vxm1 "$current" <<<"$others" || echo 1)
+    for id in $(aerospace list-windows --workspace focused --format '%{window-id}'); do
+      aerospace move-node-to-workspace --window-id "$id" "$target"
+    done
+    aerospace workspace "$target"
+    ;;
+esac
