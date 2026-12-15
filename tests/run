@@ -168,7 +168,7 @@ simulate() { # $1 = os
     echo 'theme = omarchy' >"$home/.config/ghostty/config"
   fi
   untracked >"$WORK/untracked-before"
-  local -a bundles alts; local line
+  local -a bundles=() alts=(); local line
   while IFS= read -r line; do
     if [[ "$line" == "alt "* ]]; then alts+=("${line#alt }"); else bundles+=("$line"); fi
   done < <(bundles_for "$os")
