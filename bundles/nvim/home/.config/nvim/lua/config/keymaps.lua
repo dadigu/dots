@@ -27,4 +27,31 @@ else
   map("n", "<leader>fyl", function() vim.fn.setreg("+", with_pos(vim.fn.expand("%:t"))) end, { desc = "Yank filename + line:col" })
   map("n", "<leader>fYY", function() vim.fn.setreg("+", vim.fn.expand("%:.")) end, { desc = "Yank relative path" })
   map("n", "<leader>fYl", function() vim.fn.setreg("+", with_pos(vim.fn.expand("%:."))) end, { desc = "Yank relative path + line:col" })
+
+  -- Herdr app (GUI): ctrl+h/j/k/l moves between nvim splits, and at the edge
+  -- hands off to Herdr (dx-nav.edge, which also works from layout terminal
+  -- blocks). Herdr's `dx-nav` mod (herdr-dx) forwards these keys to nvim when it's the
+  -- focused program, over this socket (~/.cache/herdr-nvim/<terminal>.sock):
+  -- `hc keys` waits for ~3 s of no typing, which made navigation lag.
+  -- (The Herdr TUI uses herdr-splits.nvim.)
+  if vim.env.HC_TERMINAL_ID and vim.env.HERDR_ENV ~= "1" then
+    local dir = vim.fn.expand("~/.cache/herdr-nvim")
+    vim.fn.mkdir(dir, "p")
+    local sock = dir .. "/" .. vim.env.HC_TERMINAL_ID .. ".sock"
+    -- Keep a live one (an outer nvim in the same terminal owns it); clear a dead one.
+    local live = vim.uv.fs_stat(sock) and pcall(function() vim.fn.chanclose(vim.fn.sockconnect("pipe", sock)) end)
+    if not live then
+      os.remove(sock)
+      pcall(vim.fn.serverstart, sock)
+    end
+    for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+      map("n", "<C-" .. key .. ">", function()
+        local win = vim.api.nvim_get_current_win()
+        vim.cmd("wincmd " .. key)
+        if vim.api.nvim_get_current_win() == win then
+          vim.system({ "herdr-app", "do", "dx-nav.edge:" .. dir })
+        end
+      end, { silent = true, desc = "Window/pane " .. dir })
+    end
+  end
 end
