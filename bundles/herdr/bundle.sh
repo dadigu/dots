@@ -6,7 +6,7 @@ DESCRIPTION="herdr config (theme follows terminal) + herdr-splits, sessionizer, 
 OS=(arch macos)
 PACKAGES_ARCH=(herdr)
 PACKAGES_BREW=(herdr)
-NOFOLD=(.config/herdr)           # plugins/ install next to config.toml
+NOFOLD=(.config/herdr/plugins/config/sessionizer)   # with its parents: plugins install next to config.toml
 DEPENDS=(nvim)   # ctrl+h/j/k/l navigation pairs with herdr-splits.nvim in the nvim bundle
 
 # owner/repo[|min herdr for latest|ref to use on older herdr]
