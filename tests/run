@@ -98,6 +98,14 @@ t_themes() {
     done
   done
   if cat "$ROOT"/bundles/*/home.macos/.config/*/theme*/dots.toml | grep -qF '{{'; then fail "unrendered {{ }} in a macOS theme"; else pass "no template placeholders in the macOS themes"; fi
+
+  # vimma's two configs differ only in [theme] (up to [panes])
+  local v="$ROOT/bundles/vimma" strip='/^\[theme\]$/,/^\[panes\]$/{/^\[panes\]$/!d;}'
+  if cmp -s <(sed "$strip" "$v/home.macos/.config/vimma/config.toml") <(sed "$strip" "$v/home.arch/.config/vimma/config.toml"); then
+    pass "vimma macOS and Omarchy configs match outside [theme]"
+  else
+    fail "vimma configs differ outside [theme]: copy the change to the other OS's config.toml"
+  fi
 }
 
 t_docs() {

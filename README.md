@@ -75,7 +75,7 @@ change it.
 | [surfingkeys](bundles/surfingkeys/bundle.sh) | Surfingkeys extension config, loaded from ~/.config/surfingkeys/config.js | macOS · Linux |
 | [tuicr](bundles/tuicr/bundle.sh) | tuicr code review TUI, theme follows Omarchy | macOS · Linux |
 | [vicinae](bundles/vicinae/bundle.sh) | Vicinae launcher (Super+Space), clipboard (Alt+`), Omarchy theme + font | Linux |
-| [vimma](bundles/vimma/bundle.sh) | Vimma browser config | macOS |
+| [vimma](bundles/vimma/bundle.sh) | Vimma browser config (follows the Omarchy theme; Catppuccin on macOS) | macOS · Linux |
 | [vivaldi](bundles/vivaldi/bundle.sh) | Vivaldi as default browser (native Wayland, proprietary codecs) | macOS · Linux |
 | [yabai](bundles/yabai/bundle.sh) | yabai tiling WM + skhd hotkeys (fallback for AeroSpace) | macOS |
 | [yazi](bundles/yazi/bundle.sh) | yazi file manager (y): previews, q = quit + cd, theme follows the terminal | macOS · Linux |
