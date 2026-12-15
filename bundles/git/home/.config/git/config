@@ -41,6 +41,7 @@
 [delta]
 	navigate = true          # n/N jump between files
 	line-numbers = true
+	side-by-side = true
 # GitHub HTTPS auth via the gh CLI (found on PATH, so it survives gh upgrades)
 [credential "https://github.com"]
 	helper =
