@@ -4,4 +4,5 @@
 append_keymap = [
     { on = [ "g", "q" ], run = 'shell -- ya emit cd "$DOTFILES_PATH"', desc = "Goto dotfiles" },
     { on = [ "g", "?" ], run = "help",          desc = "View help" },
+    { on = "<C-p>",      run = ''' shell 'qlmanage -p "$@"' ''', desc = "Quick Look (macOS)" },
 ]
