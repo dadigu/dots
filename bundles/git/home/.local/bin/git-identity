@@ -28,7 +28,7 @@ ask() { # $1 prompt, $2 default → echoes answer
 
 need() { [[ -n "$1" ]] || { echo "  $2 is required" >&2; exit 1; }; }
 
-tilde() { echo "${1/#$HOME/\~}"; }
+tilde() { local t="~"; echo "${1/#$HOME/$t}"; }
 
 normalize_folder() { # expand ~, make absolute, ensure trailing slash, then re-tilde
   local f="${1/#\~/$HOME}"
