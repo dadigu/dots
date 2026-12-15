@@ -24,7 +24,6 @@ mouse = true
 leader = ";"
 comment_vim = true
 comment_tab_width = 2
-username = "dadigu"
 
 # --- misc ------------------------------------------------------------------
 backend = "libgit2"
