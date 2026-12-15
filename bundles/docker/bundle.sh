@@ -9,7 +9,7 @@ PACKAGES_CASK=(docker-desktop)
 
 on_install() {
   [[ "$DOT_OS" == arch ]] || return 0
-  systemctl is-enabled --quiet docker.socket 2>/dev/null || sudo systemctl enable --now docker.socket
+  systemctl is-active --quiet docker 2>/dev/null || sudo systemctl enable --now docker
   id -nG "$USER" | grep -qw docker || { sudo usermod -aG docker "$USER"; info "log out and back in to use docker without sudo"; }
   return 0
 }
