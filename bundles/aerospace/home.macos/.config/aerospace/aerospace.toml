@@ -141,9 +141,6 @@ alt-shift-7 = 'move-node-to-workspace 7'
 alt-shift-8 = 'move-node-to-workspace 8'
 alt-shift-9 = 'move-node-to-workspace 9'
 
-ctrl-alt-c = 'exec-and-forget ~/.config/aerospace/bin/ws new'
-ctrl-alt-d = 'exec-and-forget ~/.config/aerospace/bin/ws close'
-
 alt-tab       = 'workspace --wrap-around next'
 alt-shift-tab = 'workspace --wrap-around prev'
 ctrl-alt-shift-right = 'exec-and-forget ~/.config/aerospace/bin/ws next'

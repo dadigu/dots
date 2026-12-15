@@ -1,7 +1,7 @@
 # aerospace: tiling window manager for macOS, on Alt (service mode alt-shift-s, resize mode alt-r).
 # JankyBorders draws the focused-window border, AutoRaise focuses the window under the mouse,
 # sketchybar (its own bundle) shows workspaces and the current mode.
-# bin/win moves/resizes tiled and floating windows alike; bin/ws creates/closes workspaces.
+# bin/win moves/resizes tiled and floating windows alike; bin/ws switches workspaces on the monitor under the mouse.
 # open-default-browser (~/.local/bin) focuses whatever browser macOS has as default.
 # Installing also sets the macOS settings AeroSpace recommends (Mission Control grouped by app, no
 # macOS drag tiling) but keeps a separate Space per display, so each display has its own menu bar
