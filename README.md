@@ -115,3 +115,7 @@ repo root, which is gitignored.
 
 [docs/writing-a-bundle.md](docs/writing-a-bundle.md) covers the bundle format, hooks and tests.
 Agents start at [AGENTS.md](AGENTS.md).
+
+## License
+
+[MIT](LICENSE).
