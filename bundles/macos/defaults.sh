@@ -2,6 +2,12 @@
 # macOS preferences, applied by `dots install macos` (bundles/macos). Idempotent.
 set -euo pipefail
 
+# ── Look ─────────────────────────────────────────────────────────────────────
+# Dark mode
+defaults write NSGlobalDomain AppleInterfaceStyle -string Dark
+# Hide Siri from the menu bar
+defaults write com.apple.Siri StatusMenuVisible -bool false
+
 # ── Input ────────────────────────────────────────────────────────────────────
 # Disable "natural" scrolling
 defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
@@ -13,6 +19,9 @@ defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+# No smart quotes or dashes
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 # Fast key repeat (UI minimums are 15 and 2)
 defaults write -g InitialKeyRepeat -int 10
 defaults write -g KeyRepeat -int 1
@@ -31,10 +40,30 @@ defaults write com.apple.screencapture disable-shadow -bool true
 # Subpixel font rendering on non-Apple displays
 defaults write NSGlobalDomain AppleFontSmoothing -int 2
 
+# ── Windows ──────────────────────────────────────────────────────────────────
+# Clicking the wallpaper doesn't move all windows aside
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+# No margins around windows tiled by macOS
+defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+# Save and print dialogs open expanded
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
+defaults write NSGlobalDomain PMPrintingExpandedStateForPrint -bool true
+defaults write NSGlobalDomain PMPrintingExpandedStateForPrint2 -bool true
+# New documents save to disk, not iCloud
+defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
+
 # ── Finder ───────────────────────────────────────────────────────────────────
-# Drives, servers and removable media on the desktop
+# New windows open the home folder
+defaults write com.apple.finder NewWindowTarget -string PfHm
+defaults write com.apple.finder NewWindowTargetPath -string "file://$HOME/"
+# Search the current folder by default
+defaults write com.apple.finder FXDefaultSearchScope -string SCcf
+# No recent tags in the sidebar
+defaults write com.apple.finder ShowRecentTags -bool false
+# External drives, servers and removable media on the desktop (not the internal disk)
 defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool true
-defaults write com.apple.finder ShowHardDrivesOnDesktop -bool true
+defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false
 defaults write com.apple.finder ShowMountedServersOnDesktop -bool true
 defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool true
 # Open a Finder window when a volume is mounted
@@ -45,9 +74,6 @@ defaults write com.apple.finder OpenWindowForNewRemovableDisk -bool true
 defaults write com.apple.finder DisableAllAnimations -bool true
 # List view by default (Nlsv list, icnv icons, clmv columns, Flwv gallery)
 defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
-# Desktop icons arranged by kind (the key only exists once Finder has written its settings)
-/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy kind" \
-  ~/Library/Preferences/com.apple.finder.plist 2>/dev/null || true
 # Hidden files, all extensions, status bar, path bar
 defaults write com.apple.finder AppleShowAllFiles -bool true
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
@@ -74,7 +100,7 @@ defaults write com.apple.dock tilesize -float 16
 defaults write com.apple.dock largesize -float 16
 defaults write com.apple.dock magnification -bool false
 defaults write com.apple.dock show-recents -bool false
-# Don't rearrange Spaces by recent use (AeroSpace relies on stable workspaces)
+# Don't rearrange Spaces by recent use
 defaults write com.apple.dock mru-spaces -bool false
 
 # ── Time Machine ─────────────────────────────────────────────────────────────
