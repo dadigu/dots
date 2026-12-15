@@ -51,7 +51,7 @@ preset = 'qwerty'
 # ----- Floating apps -------------------------------------------------------
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome'
-run = ['layout floating']
+run = ['layout floating', 'move-node-to-workspace 9']
 
 [[on-window-detected]]
 if.app-id = 'com.apple.iCal'
