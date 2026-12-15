@@ -124,7 +124,16 @@ type = "plugin_action"
 command = "persiyanov.reviewr.toggle"
 description = "reviewr: toggle review pane"
 
-## Popups (tmux: display-popup). Both inherit the focused pane's cwd.
+## Plugin manager: list installed plugins, see which have updates (checked on
+## open), update with u / U.
+
+[[keys.command]]
+key = "prefix+p"
+type = "plugin_action"
+command = "ray.plugin-manager.open"
+description = "open plugin manager"
+
+## Popups (tmux: display-popup). All inherit the focused pane's cwd.
 
 [[keys.command]]
 key = "prefix+."
@@ -142,14 +151,24 @@ description = "scratch terminal"
 width = "85%"
 height = "85%"
 
+## gh-dash: PRs/issues across repos (gh-dash bundle); near-fullscreen for quick reviews.
+
+[[keys.command]]
+key = "prefix+d"
+type = "popup"
+command = "gh dash"
+description = "gh dash (PRs/issues)"
+width = "95%"
+height = "95%"
+
 
 # --- Worktrees ---------------------------------------------------------------
 # herdr checks out to <directory>/<repoName>/<branch-slug>, so this groups by
-# repo on its own: ~/Work/worktrees/app/feat-123-foo
+# repo on its own: ~/Development/worktrees/app/feat-123-foo
 # Only affects worktrees herdr creates (default: ~/.herdr/worktrees).
 
 [worktrees]
-directory = "~/Work/worktrees"
+directory = "~/Development/worktrees"
 
 
 # --- UI ----------------------------------------------------------------------
@@ -172,3 +191,8 @@ claude = [["state_icon", "workspace", "tab"], ["terminal_title_stripped"], ["age
 # Default is "off"; "terminal" routes through the terminal instead of the OS.
 [ui.toast]
 delivery = "system"
+
+# Sounds herdr plays itself, separate from the OS notification sound. done = an agent finished;
+# request (needs attention) keeps the built-in sound. Relative to this file's directory.
+[ui.sound]
+done_path = "sounds/done.mp3"

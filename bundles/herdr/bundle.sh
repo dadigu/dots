@@ -1,8 +1,9 @@
 # herdr: terminal workspace manager config + plugins.
-# Only config.toml is linked; plugins install into ~/.config/herdr/plugins (not tracked).
+# config.toml, sounds/ and plugin settings (plugins/config/) are linked; the plugins themselves
+# install into ~/.config/herdr/plugins (not tracked).
 # After editing config.toml: herdr config check && herdr server reload-config
 
-DESCRIPTION="herdr config (theme follows terminal) + herdr-splits, sessionizer, reviewr"
+DESCRIPTION="herdr config (theme follows terminal) + herdr-splits, sessionizer, reviewr, plugin manager"
 OS=(arch macos)
 PACKAGES_ARCH=(herdr)
 PACKAGES_BREW=(herdr)
@@ -14,6 +15,7 @@ HERDR_PLUGINS=(
   "lmilojevicc/herdr-splits.nvim"             # ctrl+h/j/k/l across herdr panes and nvim splits
   "andrewchng/herdr-sessionizer"              # prefix+f / prefix+shift+f: open project / worktree workspace (needs bun)
   "persiyanov/herdr-reviewr|0.9.3|v0.45.0"    # prefix+i: review the agent's diff in a side pane
+  "speardragon/herdr-plugin-manager"          # prefix+p: list plugins, update them (needs python3)
 )
 
 version_lt() { [[ "$1" != "$2" && "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -1)" == "$1" ]]; }
