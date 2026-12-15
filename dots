@@ -119,8 +119,10 @@ install_packages() { # call after load_bundle
       ;;
     macos)
       command -v brew >/dev/null || { ((${#PACKAGES_BREW[@]} + ${#PACKAGES_CASK[@]})) && die "Homebrew is required (run: dots setup)"; return 0; }
-      if ((${#PACKAGES_BREW[@]})); then step "brew install ${PACKAGES_BREW[*]}"; brew install "${PACKAGES_BREW[@]}"; fi
-      if ((${#PACKAGES_CASK[@]})); then step "brew install --cask ${PACKAGES_CASK[*]}"; brew install --cask "${PACKAGES_CASK[@]}"; fi
+      # Installed packages are left as they are (no upgrade); apps already in /Applications
+      # but not from Homebrew are adopted instead of failing.
+      if ((${#PACKAGES_BREW[@]})); then step "brew install ${PACKAGES_BREW[*]}"; HOMEBREW_NO_INSTALL_UPGRADE=1 brew install "${PACKAGES_BREW[@]}"; fi
+      if ((${#PACKAGES_CASK[@]})); then step "brew install --cask ${PACKAGES_CASK[*]}"; HOMEBREW_NO_INSTALL_UPGRADE=1 brew install --cask --adopt "${PACKAGES_CASK[@]}"; fi
       ;;
   esac
 }
