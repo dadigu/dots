@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# style            list styles (active one marked)
+# style <name>     switch to theme/styles/<name>.lua and reload
+set -euo pipefail
+
+config_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+styles_dir="$config_dir/theme/styles"
+active="$(sed -n 's/^return "\(.*\)"$/\1/p' "$config_dir/theme/active.lua")"
+
+if [[ $# -eq 0 ]]; then
+  for f in "$styles_dir"/*.lua; do
+    name="$(basename "$f" .lua)"
+    [[ $name == "$active" ]] && echo "* $name" || echo "  $name"
+  done
+  exit 0
+fi
+
+if [[ ! -f "$styles_dir/$1.lua" ]]; then
+  echo "no style '$1' (see: $(basename "$0"))" >&2
+  exit 1
+fi
+
+printf 'return "%s"\n' "$1" > "$config_dir/theme/active.lua"
+sketchybar --reload

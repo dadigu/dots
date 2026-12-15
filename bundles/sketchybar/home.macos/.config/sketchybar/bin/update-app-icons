@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Update sketchybar-app-font: the font via Homebrew, and vendor/app_icons.lua
+# (glyph map) from the matching GitHub release. Local overrides live in
+# vendor/app_icons_local.lua and are untouched.
+set -euo pipefail
+
+config_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+cask=font-sketchybar-app-font
+
+if brew list --cask "$cask" &>/dev/null; then
+  brew upgrade --cask "$cask" || true
+else
+  brew install --cask "$cask"
+fi
+
+version="$(brew info --cask --json=v2 "$cask" | jq -r '.casks[0].installed')"
+url="https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v${version}/icon_map.lua"
+
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+curl -fsSL "$url" -o "$tmp"
+mv "$tmp" "$config_dir/vendor/app_icons.lua"
+
+echo "sketchybar-app-font v${version}"
+sketchybar --reload

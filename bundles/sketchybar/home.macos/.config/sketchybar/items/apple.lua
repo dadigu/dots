@@ -1,25 +1,22 @@
-local colors = require("colors")
-local icons = require("icons")
-local settings = require("settings")
+local theme = require("theme")
+local fonts, spacing = theme.fonts, theme.spacing
 
-sbar.add("item", { width = 5 })
+sbar.add("item", "apple.lead", { width = spacing.item })
 
-local apple = sbar.add("item", {
+local apple = sbar.add("item", "apple", {
   icon = {
-    font = { size = 16.0 },
-    string = icons.apple,
-    padding_right = 8,
-    padding_left = 8,
+    string = theme.icons.apple,
+    font = { size = fonts.size.xl },
+    padding_left = spacing.inset,
+    padding_right = spacing.inset,
   },
   label = { drawing = false },
-  background = { color = colors.bg1 },
-  padding_left = 1,
-  padding_right = 1,
+  background = theme.pill(),
+  padding_left = spacing.tight,
+  padding_right = spacing.tight,
   click_script = "open -a 'System Settings'",
 })
 
-sbar.add("bracket", { apple.name }, {
-  background = { color = colors.transparent },
-})
+sbar.add("item", "apple.gap", { width = spacing.section })
 
-sbar.add("item", { width = 7 })
+return apple

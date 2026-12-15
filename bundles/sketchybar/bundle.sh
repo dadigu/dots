@@ -1,5 +1,6 @@
-# sketchybar: macOS status bar (SbarLua config) with AeroSpace workspaces, calendar, battery,
-# wifi, volume, docker and GitHub/Linear/Ferdium/brew notification widgets.
+# sketchybar: macOS status bar (SbarLua config) with workspaces + mode (AeroSpace, or yabai via
+# wm/), next calendar event, battery, wifi, volume and GitHub/Linear/Ferdium/brew notifications.
+# Layout: theme/ (look; switch with bin/style), lib/, wm/, items/ (one per item), layout.lua.
 # API keys for the widgets come from .env in the repo (gitignored), e.g. LINEAR_API_KEY=...
 
 DESCRIPTION="sketchybar status bar with AeroSpace workspaces and notification widgets"

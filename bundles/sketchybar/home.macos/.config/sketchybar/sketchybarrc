@@ -1,5 +1,19 @@
 #!/usr/bin/env lua
+-- Entry point. Layout: theme/ (look), lib/ (shared helpers), wm/ (yabai and
+-- Aerospace adapters), items/ (one file per item), layout.lua (what goes
+-- where), vendor/ (upstream app icon map, bin/update-app-icons refreshes it).
 
--- Source environment and load helpers before init
-require("helpers")
-require("init")
+local home = os.getenv("HOME")
+local config = home .. "/.config/sketchybar"
+package.path = config .. "/?.lua;" .. config .. "/?/init.lua;" .. package.path
+-- SbarLua's compiled module (built from github.com/FelixKratz/SbarLua).
+package.cpath = home .. "/.local/share/sketchybar_lua/?.so;" .. package.cpath
+
+sbar = require("sketchybar")
+
+sbar.begin_config()
+require("theme.bar")
+require("layout")
+sbar.end_config()
+
+sbar.event_loop()
