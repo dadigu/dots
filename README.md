@@ -94,7 +94,10 @@ change it.
 | `dots status` | Check that installed bundles are fully linked |
 | `dots cd` | Print the repo's path |
 
-Anything a link would replace is moved to `~/.local/state/dots/backups/<timestamp>/` first.
+Installing is safe to repeat. Packages that are already there are left as they are: nothing is
+upgraded (on Omarchy, packages go through `omarchy pkg add`), and on macOS an app already in
+`/Applications` is adopted by Homebrew. Anything a link would replace is moved to
+`~/.local/state/dots/backups/<timestamp>/` first.
 
 ## How it works
 

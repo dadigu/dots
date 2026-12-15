@@ -5,6 +5,7 @@
 #   Elsewhere: Catppuccin Macchiato, transparent.
 #   ctrl+h/j/k/l moves across nvim splits and herdr panes (herdr-splits.nvim; in the Herdr app,
 #   the dx-nav mod).
+# Aliases: n (nvim), nf (fzf-pick a file), ng (open every changed file; `ng -O` for vsplits).
 
 DESCRIPTION="Neovim (LazyVim) config; follows the Omarchy theme"
 OS=(arch macos)

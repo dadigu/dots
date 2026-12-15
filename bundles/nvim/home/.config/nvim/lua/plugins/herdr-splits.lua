@@ -2,7 +2,7 @@ return {
   "lmilojevicc/herdr-splits.nvim",
   cond = function() return vim.env.HERDR_ENV == "1" end,
   -- Nav only: the resize actions (alt+h/j/k/l) are left unbound here and in
-  -- herdr's config.toml, since alt+h/j/k/l belongs to yabai.
+  -- herdr's config.toml, since alt+h/j/k/l belongs to the window manager.
   opts = {},
   keys = {
     { "<C-h>", function() require("herdr-splits").move_cursor_left() end,  desc = "Pane left"  },

@@ -4,6 +4,7 @@
 #       branch: its PR in the browser
 #   O   branch: create a PR (pick base + label) · ctrl+g: PR menu (create, open, gh-dash)
 #   X   fetch + prune, dry-run merge check against the selected branch
+# Aliases: lg, and a bare `git` with no arguments opens lazygit.
 
 DESCRIPTION="lazygit config: delta diffs, open in nvim, GitHub PR commands"
 OS=(arch macos)

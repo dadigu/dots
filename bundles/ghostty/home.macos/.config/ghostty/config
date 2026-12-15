@@ -27,10 +27,9 @@ quick-terminal-size = 55%
 # Cmd+Enter does nothing (default is toggle_fullscreen, never used).
 keybind = cmd+enter=ignore
 
-# Cmd+<n> selects tmux window <n>. Terminals can't see Cmd (it has no byte
-# encoding), so Ghostty translates it to "tmux prefix + digit": \x00 is the
-# prefix (C-Space) and \x30-\x39 are the digits 0-9. Lets the thumb drive
-# window switching instead of prefix-then-number.
+# Cmd+<n> selects herdr tab <n>. Terminals can't see Cmd (it has no byte
+# encoding), so Ghostty translates it to "prefix + digit": \x00 is the
+# prefix (ctrl+space) and \x30-\x39 are the digits 0-9.
 keybind = super+physical:one=text:\x00\x31
 keybind = super+physical:two=text:\x00\x32
 keybind = super+physical:three=text:\x00\x33

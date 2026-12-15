@@ -3,6 +3,7 @@
 # Dock, PNG screenshots without shadows.
 # Safe to re-run: every setting is idempotent, except wiping the Dock's app icons, which only
 # happens on the first install. Some changes need a logout to take effect.
+# Aliases: ql <file>… (Quick Look), ssh-fix (add the SSH key with the keychain passphrase).
 
 DESCRIPTION="macOS preferences: fast key repeat, Finder, Dock, screenshots, trackpad"
 OS=(macos)

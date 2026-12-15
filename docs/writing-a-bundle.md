@@ -42,6 +42,11 @@ on_install() { …; }         # after packages and links
 on_remove()  { …; }         # before the links are removed
 ```
 
+Packages already installed are left alone: Homebrew installs run without upgrading and adopt
+apps already in `/Applications`; on Omarchy they go through `omarchy pkg add`, elsewhere
+`pacman -S --needed` and yay/paru. So a bundle can list a package that Omarchy (or the user)
+already installed.
+
 After adding a bundle or changing its `DESCRIPTION`, run `tools/bundle-table` to update the
 README.
 

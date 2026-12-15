@@ -7,6 +7,8 @@
 #   git-identity add ~/Work/acme   every repo under ~/Work/acme/ uses this identity
 #   git-identity which             identity in effect here
 # GitHub HTTPS auth goes through `gh` (gh auth login).
+# Aliases: gs (status), gd (diff), gaa (add all), gc (commit -m), gp (pull), glog (graph),
+# gb (branch), gl (log --oneline).
 
 DESCRIPTION="git config, delta pager, per-folder identities (git-identity), GitHub CLI"
 OS=(arch macos)
