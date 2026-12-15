@@ -25,6 +25,14 @@ _Avoid_: requirement, prerequisite
 **Conflict**:
 Another bundle that can't be installed alongside this one.
 
+**Profile**:
+A named list of bundles for one kind of machine, installed together with `dots install @<name>`.
+_Avoid_: preset, group, set
+
+**Bundle aliases**:
+The shell aliases and functions a bundle brings for its own tool; they exist only while the bundle is installed.
+_Avoid_: parked aliases, global aliases
+
 ### Config files
 
 **OS layer**:

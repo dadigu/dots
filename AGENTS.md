@@ -10,6 +10,7 @@ the `dots` command. Read [GLOSSARY.md](GLOSSARY.md) for the terms used here.
 | `dots` | The CLI (bash 3.2): setup, list, install, link, remove, status |
 | `bundles/<name>/bundle.sh` | One bundle: packages, OS, dependencies, hooks. Its opening comment is the bundle's docs |
 | `bundles/<name>/home*/`, `system*/` | Config files, linked into `$HOME` / `/` (per OS: `.macos`, `.arch`) |
+| `profiles/<name>` | Lists of bundles for `dots install @<name>` (`mac`, `omarchy`) |
 | `setup/<os>.sh` | `dots setup`: what a fresh machine needs before any bundle |
 | `tools/render-theme` | Renders an Omarchy themed template into a bundle's macOS fallback |
 | `tools/bundle-table` | Regenerates the README bundle table |
@@ -29,6 +30,9 @@ the `dots` command. Read [GLOSSARY.md](GLOSSARY.md) for the terms used here.
 - If an app writes its own files next to its config, list the folder in `NOFOLD`, or they land in
   the repo.
 - Hooks must be safe to re-run.
+- Shell aliases live in the bundle of the tool they're for (`home/.config/zsh/aliases/<bundle>.zsh`),
+  never in the zsh bundle, which keeps only a small core.
+- Only add what the user already uses. Don't invent aliases, apps or settings.
 - Comments say what the code does, not the history of why it changed.
 - After adding a bundle or changing a `DESCRIPTION`, run `tools/bundle-table`.
 - Commits use conventional commits: `type(bundle): summary`.

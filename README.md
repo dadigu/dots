@@ -23,7 +23,7 @@ to install the Command Line Tools the first time).
 ```bash
 git clone https://github.com/dadigu/dots ~/dots
 ~/dots/dots setup                 # Command Line Tools + Homebrew
-~/dots/dots install zsh git nvim
+~/dots/dots install @mac           # or pick bundles: dots install zsh git nvim
 ```
 
 **Omarchy / Arch**
@@ -31,8 +31,11 @@ git clone https://github.com/dadigu/dots ~/dots
 ```bash
 git clone https://github.com/dadigu/dots ~/dots
 ~/dots/dots setup
-~/dots/dots install keyboard git zsh
+~/dots/dots install @omarchy       # or pick bundles: dots install keyboard git zsh
 ```
+
+`@mac` and `@omarchy` are **profiles**: plain lists of bundles in [profiles/](profiles/). Copy one
+to make your own.
 
 Clone it anywhere: the first install links `dots` to `~/.local/bin/dots`, and everything that
 needs the repo finds it through that link. After moving the repo, run `<new path>/dots link` once.
@@ -46,16 +49,23 @@ change it.
 | Bundle | What it is | OS |
 |---|---|---|
 | [aerospace](bundles/aerospace/bundle.sh) | AeroSpace tiling WM on Alt, window borders, focus follows mouse (AutoRaise) | macOS |
+| [ai](bundles/ai/bundle.sh) | Claude Code, Codex, and cl* aliases | macOS · Linux |
+| [apps](bundles/apps/bundle.sh) | Desktop apps: browsers, 1Password, Obsidian, Spotify, Zed, … | macOS · Linux |
 | [bat](bundles/bat/bundle.sh) | bat config: ANSI theme, follows the terminal colors | macOS · Linux |
+| [cli](bundles/cli/bundle.sh) | btop, tealdeer (tldr), tree | macOS · Linux |
+| [dev](bundles/dev/bundle.sh) | lazysql, Beekeeper Studio, Bruno | macOS · Linux |
+| [docker](bundles/docker/bundle.sh) | Docker, lazydocker (dk) and dk* container aliases | macOS · Linux |
+| [fonts](bundles/fonts/bundle.sh) | Coding fonts: Caskaydia Mono, Fira Code, Hack, Space Mono (Nerd Fonts) | macOS · Linux |
 | [gh-dash](bundles/gh-dash/bundle.sh) | gh-dash PR/issue dashboard (gh dash): tuicr reviews, diffnav diffs | macOS · Linux |
 | [ghostty](bundles/ghostty/bundle.sh) | Ghostty as default terminal, CaskaydiaCove font | macOS · Linux |
 | [git](bundles/git/bundle.sh) | git config, delta pager, per-folder identities (git-identity), GitHub CLI | macOS · Linux |
 | [herdr](bundles/herdr/bundle.sh) | herdr config (theme follows terminal) + herdr-splits, sessionizer, reviewr, plugin manager | macOS · Linux |
+| [homebrew](bundles/homebrew/bundle.sh) | Homebrew TUIs (bbrew, lazybrew) and br* aliases | macOS |
 | [hypr](bundles/hypr/bundle.sh) | Hyprland tweaks: vim-key focus/move, arrow resize, monocle toggle | Linux |
 | [keyboard](bundles/keyboard/bundle.sh) | Caps→Esc, hold-Space nav layer (keyd on Linux, Karabiner on macOS) | macOS · Linux |
-| [lazybrew](bundles/lazybrew/bundle.sh) | lazybrew, a TUI for Homebrew | macOS |
 | [lazygit](bundles/lazygit/bundle.sh) | lazygit config: delta diffs, open in nvim, GitHub PR commands | macOS · Linux |
 | [leader-key](bundles/leader-key/bundle.sh) | Leader Key launcher (Hyper, then letters), config in ~/.config/leader-key | macOS |
+| [mac-utils](bundles/mac-utils/bundle.sh) | macOS utilities: CleanShot, Homerow, Shortcat, MonitorControl, DisplayLink, … | macOS |
 | [macos](bundles/macos/bundle.sh) | macOS preferences: fast key repeat, Finder, Dock, screenshots, trackpad | macOS |
 | [nvim](bundles/nvim/bundle.sh) | Neovim (LazyVim) config; follows the Omarchy theme | macOS · Linux |
 | [raycast](bundles/raycast/bundle.sh) | Raycast + script commands | macOS |
@@ -68,7 +78,7 @@ change it.
 | [vimma](bundles/vimma/bundle.sh) | Vimma browser config | macOS |
 | [vivaldi](bundles/vivaldi/bundle.sh) | Vivaldi as default browser (native Wayland, proprietary codecs) | macOS · Linux |
 | [yazi](bundles/yazi/bundle.sh) | yazi file manager (y): previews, q = quit + cd, theme follows the terminal | macOS · Linux |
-| [zsh](bundles/zsh/bundle.sh) | zsh + plugins, core aliases, parked aliases (parked), login shell | macOS · Linux |
+| [zsh](bundles/zsh/bundle.sh) | zsh + plugins (autosuggestions, highlighting, vi-mode), core aliases, login shell | macOS · Linux |
 <!-- bundles:end -->
 
 ## Commands
@@ -78,6 +88,7 @@ change it.
 | `dots setup` | Prepare a fresh machine (macOS: Command Line Tools, Homebrew) |
 | `dots list` | Show bundles (● = installed) |
 | `dots install <bundle>…` | Install packages, link config, run setup (dependencies first) |
+| `dots install @<profile>` | Install every bundle in `profiles/<profile>` (mix with names: `@mac docker`) |
 | `dots link [bundle]…` | Recreate the links only, e.g. after adding a file to a bundle |
 | `dots remove <bundle>…` | Undo setup and remove the links (packages stay installed) |
 | `dots status` | Check that installed bundles are fully linked |
@@ -89,7 +100,8 @@ Anything a link would replace is moved to `~/.local/state/dots/backups/<timestam
 
 A bundle is a folder in `bundles/` with a `bundle.sh` (what to install, on which OS, setup
 hooks) and the config files to link, split by OS: `home/` for every system, `home.macos/` and
-`home.arch/` for one. [GLOSSARY.md](GLOSSARY.md) defines the terms, and
+`home.arch/` for one. A bundle's shell aliases come with it, so they exist only when the bundle
+is installed. [GLOSSARY.md](GLOSSARY.md) defines the terms, and
 [docs/adr/](docs/adr/) records the design decisions behind them.
 
 Secrets never go in the repo. The few widgets that need an API key read it from `.env` at the

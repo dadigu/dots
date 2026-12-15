@@ -69,6 +69,19 @@ arrays, `mapfile` or `${var,,}`. Available to hooks:
 
 Hooks must be safe to re-run: `dots install` on an installed bundle runs them again.
 
+## Aliases
+
+A bundle's shell aliases and functions go in `home/.config/zsh/aliases/<bundle>.zsh` (or under
+`home.macos/` / `home.arch/` if they only make sense on one OS). The zsh bundle sources every file
+in that folder, so a bundle's aliases exist exactly when it's installed. Define only aliases and
+functions there, no side effects.
+
+## Profiles
+
+A profile is a file in `profiles/` listing bundles, one per line (`#` comments allowed).
+`dots install @<name>` installs them all. Add a new bundle to the profiles that should get it;
+`tests/run profiles` checks every name exists and supports that profile's OS.
+
 ## Linking
 
 Links work like GNU Stow:
@@ -112,7 +125,7 @@ git identities are local (`git-identity`).
 
 ```bash
 tests/run              # everything
-tests/run macos        # one group: syntax | themes | docs | macos | arch | karabiner
+tests/run macos        # one group: syntax | themes | docs | profiles | macos | arch | karabiner
 ```
 
 They need no Mac or Omarchy: besides syntax and docs checks, they install every bundle into a
