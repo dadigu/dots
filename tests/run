@@ -4,7 +4,7 @@
 # logged, so every bundle's hooks run end to end.
 #
 #   tests/run              all checks
-#   tests/run syntax       one group: syntax | themes | macos | arch | karabiner
+#   tests/run syntax       one group: syntax | themes | docs | macos | arch | karabiner
 #
 # Needs (to run the tests themselves): bash 4+, zsh, python3 (3.11+), luac (5.4), git; npm for the karabiner group.
 set -Eeuo pipefail
@@ -92,6 +92,15 @@ t_themes() {
     done
   done
   if cat "$ROOT"/bundles/*/home.macos/.config/*/theme*/dots.toml | grep -qF '{{'; then fail "unrendered {{ }} in a macOS theme"; else pass "no template placeholders in the macOS themes"; fi
+}
+
+t_docs() {
+  group "Docs"
+  if (cd "$ROOT" && tools/bundle-table --check); then
+    pass "README bundle table is up to date"
+  else
+    fail "README bundle table is stale: tools/bundle-table"
+  fi
 }
 
 # ── simulated installs ───────────────────────────────────────────────────────
@@ -202,8 +211,8 @@ t_karabiner() {
   fi
 }
 
-groups=("${@:-syntax themes macos arch karabiner}")
-[[ $# -eq 0 ]] && groups=(syntax themes macos arch karabiner)
+groups=("${@:-syntax themes docs macos arch karabiner}")
+[[ $# -eq 0 ]] && groups=(syntax themes docs macos arch karabiner)
 for g in "${groups[@]}"; do "t_$g"; done
 
 echo

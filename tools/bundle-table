@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Write the bundle table in README.md (between the bundles:start / bundles:end markers)
+from each bundle's DESCRIPTION and OS.
+
+  tools/bundle-table          rewrite the table
+  tools/bundle-table --check  exit 1 if the table is out of date
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+README = ROOT / "README.md"
+START, END = "<!-- bundles:start -->", "<!-- bundles:end -->"
+OS_NAMES = {"macos": "macOS", "arch": "Linux"}
+
+
+def field(text: str, name: str) -> str | None:
+    m = re.search(rf'^{name}=(?:"((?:[^"\\]|\\.)*)"|\(([^)]*)\))', text, re.M)
+    if not m:
+        return None
+    return re.sub(r"\\(.)", r"\1", m.group(1)) if m.group(1) is not None else m.group(2)
+
+
+def table() -> str:
+    rows = ["| Bundle | What it is | OS |", "|---|---|---|"]
+    for bundle in sorted((ROOT / "bundles").glob("*/bundle.sh")):
+        text = bundle.read_text()
+        name = bundle.parent.name
+        desc = (field(text, "DESCRIPTION") or "").replace("|", "\\|")
+        oses = (field(text, "OS") or "arch macos").split()
+        os_list = " · ".join(OS_NAMES[o] for o in ("macos", "arch") if o in oses)
+        rows.append(f"| [{name}](bundles/{name}/bundle.sh) | {desc} | {os_list} |")
+    return "\n".join(rows)
+
+
+def main() -> int:
+    text = README.read_text()
+    if START not in text or END not in text:
+        print(f"README.md has no {START} … {END} markers", file=sys.stderr)
+        return 1
+    head, rest = text.split(START, 1)
+    _, tail = rest.split(END, 1)
+    new = f"{head}{START}\n{table()}\n{END}{tail}"
+    if "--check" in sys.argv[1:]:
+        return 0 if new == text else 1
+    README.write_text(new)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
