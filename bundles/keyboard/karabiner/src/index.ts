@@ -54,7 +54,7 @@ const rules = [
   ]),
 
   rule('Overwrites: All').manipulators([
-    map('right_shift').to('fn'),
+    map('right_shift').to('right_shift').toIfAlone('fn'),
     map('fn').to('right_control'),
     map('m', 'left_command').to('m')
   ]),
