@@ -1,0 +1,3 @@
+# Colors follow the terminal, not a fixed theme
+
+Bundles take their colors from the terminal (named ANSI colors, `terminal`/`ansi` themes) or, on Omarchy, from a themed template that Omarchy re-renders on every theme switch. A fixed palette per app (one Catppuccin file each) looked consistent on one machine but broke on every Omarchy theme change and had to be edited in a dozen places to change the look. On macOS the terminal's theme (Catppuccin Macchiato in Ghostty) sets the look; apps that can't read the terminal's palette get a fallback rendered from the same template with `tools/render-theme`.

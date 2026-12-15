@@ -1,0 +1,3 @@
+# Configs are symlinks into the repo, not copies
+
+Every config file is a symlink from where the app expects it to the file in the repo, so the repo is the live config: an edit in either place is the same edit, and `git diff` shows exactly what changed on the machine. Copies would need a sync step and drift silently. The cost is that apps writing their own files next to a config would write into the repo, which is what `NOFOLD` and the "no files written into the repo" test guard against; files an app must own outright (macOS keyboard layouts, Karabiner's karabiner.json) are generated or copied by a hook instead.
