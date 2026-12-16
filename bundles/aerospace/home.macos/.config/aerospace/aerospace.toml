@@ -62,10 +62,6 @@ if.app-id = 'com.apple.MobileSMS'
 run = ['layout floating']
 
 [[on-window-detected]]
-if.app-id = 'com.microsoft.Outlook'
-run = ['layout floating']
-
-[[on-window-detected]]
 if.app-id = 'com.apple.weather'
 run = ['layout floating']
 
@@ -75,10 +71,6 @@ run = ['layout floating']
 
 [[on-window-detected]]
 if.app-id = 'com.raycast.macos'
-run = ['layout floating']
-
-[[on-window-detected]]
-if.app-id = 'fyi.lunar.Lunar'
 run = ['layout floating']
 
 [[on-window-detected]]
