@@ -1,4 +1,4 @@
-# aerospace: tiling window manager for macOS, on Alt (service mode alt-shift-s, resize mode alt-r).
+# aerospace: tiling window manager for macOS, on Alt (service mode alt-shift-s, resize mode alt-shift-r); bindings follow Omarchy with Super as Alt.
 # JankyBorders draws the focused-window border, AutoRaise focuses the window under the mouse,
 # sketchybar (its own bundle) shows workspaces and the current mode.
 # bin/win moves/resizes tiled and floating windows alike; bin/ws switches workspaces on the monitor under the mouse.

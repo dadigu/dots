@@ -110,8 +110,8 @@ run = ['layout floating']
 [mode.main.binding]
 
 # --- Layout ----------------------------------------------------------------
-alt-t      = 'layout tiles accordion'
-alt-s      = 'layout horizontal vertical'
+alt-space  = 'layout tiles accordion'
+alt-r      = 'layout horizontal vertical'
 
 # --- Workspaces ------------------------------------------------------------
 alt-1 = 'workspace 1'
@@ -124,25 +124,25 @@ alt-7 = 'workspace 7'
 alt-8 = 'workspace 8'
 alt-9 = 'workspace 9'
 
-alt-shift-1 = 'move-node-to-workspace 1'
-alt-shift-2 = 'move-node-to-workspace 2'
-alt-shift-3 = 'move-node-to-workspace 3'
-alt-shift-4 = 'move-node-to-workspace 4'
-alt-shift-5 = 'move-node-to-workspace 5'
-alt-shift-6 = 'move-node-to-workspace 6'
-alt-shift-7 = 'move-node-to-workspace 7'
-alt-shift-8 = 'move-node-to-workspace 8'
-alt-shift-9 = 'move-node-to-workspace 9'
+alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+alt-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+alt-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+alt-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+alt-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+alt-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
+alt-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+alt-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+alt-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
 
-ctrl-alt-1 = 'move-node-to-workspace --focus-follows-window 1'
-ctrl-alt-2 = 'move-node-to-workspace --focus-follows-window 2'
-ctrl-alt-3 = 'move-node-to-workspace --focus-follows-window 3'
-ctrl-alt-4 = 'move-node-to-workspace --focus-follows-window 4'
-ctrl-alt-5 = 'move-node-to-workspace --focus-follows-window 5'
-ctrl-alt-6 = 'move-node-to-workspace --focus-follows-window 6'
-ctrl-alt-7 = 'move-node-to-workspace --focus-follows-window 7'
-ctrl-alt-8 = 'move-node-to-workspace --focus-follows-window 8'
-ctrl-alt-9 = 'move-node-to-workspace --focus-follows-window 9'
+ctrl-alt-1 = 'move-node-to-workspace 1'
+ctrl-alt-2 = 'move-node-to-workspace 2'
+ctrl-alt-3 = 'move-node-to-workspace 3'
+ctrl-alt-4 = 'move-node-to-workspace 4'
+ctrl-alt-5 = 'move-node-to-workspace 5'
+ctrl-alt-6 = 'move-node-to-workspace 6'
+ctrl-alt-7 = 'move-node-to-workspace 7'
+ctrl-alt-8 = 'move-node-to-workspace 8'
+ctrl-alt-9 = 'move-node-to-workspace 9'
 
 alt-tab       = 'workspace --wrap-around next'
 alt-shift-tab = 'workspace --wrap-around prev'
@@ -159,26 +159,28 @@ alt-l = 'focus right --boundaries all-monitors-outer-frame'
 alt-n = 'focus --wrap-around dfs-next'
 alt-p = 'focus --wrap-around dfs-prev'
 
-alt-shift-n = 'focus-monitor --wrap-around next'
-alt-shift-p = 'focus-monitor --wrap-around prev'
+ctrl-alt-tab       = 'focus-monitor --wrap-around next'
+ctrl-alt-shift-tab = 'focus-monitor --wrap-around prev'
 
 # --- Move ------------------------------------------------------------------
 alt-shift-h = 'exec-and-forget ~/.config/aerospace/bin/win move left'
 alt-shift-j = 'exec-and-forget ~/.config/aerospace/bin/win move down'
 alt-shift-k = 'exec-and-forget ~/.config/aerospace/bin/win move up'
 alt-shift-l = 'exec-and-forget ~/.config/aerospace/bin/win move right'
+alt-shift-left  = 'swap left'
+alt-shift-down  = 'swap down'
+alt-shift-up    = 'swap up'
+alt-shift-right = 'swap right'
 
 # --- Resize ----------------------------------------------------------------
-ctrl-alt-h = 'exec-and-forget ~/.config/aerospace/bin/win resize left'
-ctrl-alt-l = 'exec-and-forget ~/.config/aerospace/bin/win resize right'
-ctrl-alt-j = 'exec-and-forget ~/.config/aerospace/bin/win resize down'
-ctrl-alt-k = 'exec-and-forget ~/.config/aerospace/bin/win resize up'
-alt-up     = 'resize smart +50'
-alt-down   = 'resize smart -50'
-alt-0      = 'balance-sizes'
+alt-left  = 'exec-and-forget ~/.config/aerospace/bin/win resize left'
+alt-down  = 'exec-and-forget ~/.config/aerospace/bin/win resize down'
+alt-up    = 'exec-and-forget ~/.config/aerospace/bin/win resize up'
+alt-right = 'exec-and-forget ~/.config/aerospace/bin/win resize right'
+alt-0     = 'balance-sizes'
 
 # --- Float / fullscreen ----------------------------------------------------
-alt-space = 'layout floating tiling'
+alt-t     = 'layout floating tiling'
 alt-m     = 'fullscreen'
 alt-f     = 'fullscreen'
 
@@ -186,16 +188,16 @@ alt-f     = 'fullscreen'
 alt-enter       = '''exec-and-forget osascript -e 'if application "Ghostty" is running then' -e 'tell application "Ghostty" to new window' -e 'end if' -e 'tell application "Ghostty" to activate' '''
 alt-shift-enter = 'exec-and-forget open -a Herdr'
 alt-shift-b     = 'exec-and-forget ~/.local/bin/open-default-browser'
-alt-shift-v     = 'exec-and-forget open -a Zed'
+alt-shift-n     = 'exec-and-forget open -a Zed'
 alt-shift-g     = 'exec-and-forget open -a Ferdium'
 alt-shift-m     = 'exec-and-forget open -a Spotify'
-alt-shift-f     = 'exec-and-forget open -a Figma'
+alt-shift-f     = 'exec-and-forget open -a Finder'
 alt-shift-c     = 'exec-and-forget open -a Calendar'
 
 # --- Modes -----------------------------------------------------------------
 ctrl-alt-r  = 'reload-config'
 alt-shift-s = ['mode service', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=service']
-alt-r       = ['mode resize', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=resize']
+alt-shift-r = ['mode resize', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=resize']
 
 
 # ===========================================================================
