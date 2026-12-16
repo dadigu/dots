@@ -7,6 +7,13 @@ return {
   next = "􀆊",
   globe = "􀆪",
 
+  -- focused window's layout, on its workspace pill
+  layout = {
+    accordion = "􀏭", -- rectangle.stack
+    floating = "􀏜", -- macwindow
+    fullscreen = "􀅊", -- arrow.up.left.and.arrow.down.right
+  },
+
   volume = {
     _100 = "􀊩",
     _66 = "􀊧",

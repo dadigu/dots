@@ -17,10 +17,18 @@ function M.focus(id)
   return "yabai -m space --focus " .. id
 end
 
+function M.send(id)
+  return "yabai -m window --space " .. id
+end
+
+function M.step()
+  return nil
+end
+
 function M.watch(pills, on)
   for id, pill in pairs(pills) do
     pill:subscribe("space_change", function(env)
-      on.selected(id, env.SELECTED == "true")
+      on.selected(id, env.SELECTED == "true" and "focused" or nil)
     end)
   end
 

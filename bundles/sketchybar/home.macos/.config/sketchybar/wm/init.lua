@@ -10,11 +10,17 @@
 --   workspaces()  → { { id = "1", pin = {...} }, ... }
 --                 `pin` holds the props that put a pill on the right screen.
 --   focus(id)     → shell command that focuses workspace `id`
+--   send(id)      → shell command that moves the focused window to workspace `id`
+--   step(dir)     → shell command that goes to the "next" / "prev" workspace
+--                 on the monitor under the mouse, or nil if the WM can't
 --   watch(pills, on)
 --                 wires WM events to callbacks:
---                   on.selected(id, bool)   workspace highlighted or not
+--                   on.selected(id, state)  state: "focused", "visible" (on
+--                                           another monitor) or nil
 --                   on.apps(id, { "App", ... })  apps with windows in it
 --                   on.moved(id, pin)       workspace moved to another screen
+--                   on.layout(id, kind)     kind: "accordion", "floating",
+--                                           "fullscreen" (focused window) or nil
 --   float(title, command)
 --                 → shell command that runs `command` (which opens a window
 --                   titled `title`) so that window floats.

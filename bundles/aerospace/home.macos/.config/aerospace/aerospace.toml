@@ -11,10 +11,6 @@ after-startup-command = [
   'exec-and-forget pgrep -x AutoRaise >/dev/null || /opt/homebrew/bin/AutoRaise',
 ]
 
-exec-on-workspace-change = ['/bin/bash', '-c',
-  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
-]
-
 
 # ----- Layout --------------------------------------------------------------
 default-root-container-layout = 'tiles'
@@ -196,24 +192,24 @@ alt-shift-c     = 'exec-and-forget open -a Calendar'
 
 # --- Modes -----------------------------------------------------------------
 ctrl-alt-r  = 'reload-config'
-alt-shift-s = ['mode service', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=service']
-alt-shift-r = ['mode resize', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=resize']
+alt-shift-s = 'mode service'
+alt-shift-r = 'mode resize'
 
 
 # ===========================================================================
 # Service mode: one key, then back to main
 # ===========================================================================
 [mode.service.binding]
-esc   = ['reload-config', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
-r     = ['flatten-workspace-tree', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
-f     = ['layout floating tiling', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
-enter = ['fullscreen', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
-# backspace = ['close-all-windows-but-current', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+esc   = ['reload-config', 'mode main']
+r     = ['flatten-workspace-tree', 'mode main']
+f     = ['layout floating tiling', 'mode main']
+enter = ['fullscreen', 'mode main']
+# backspace = ['close-all-windows-but-current', 'mode main']
 
-h = ['join-with left',  'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
-j = ['join-with down',  'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
-k = ['join-with up',    'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
-l = ['join-with right', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+h = ['join-with left',  'mode main']
+j = ['join-with down',  'mode main']
+k = ['join-with up',    'mode main']
+l = ['join-with right', 'mode main']
 
 
 # ===========================================================================
@@ -230,8 +226,8 @@ shift-k = 'exec-and-forget ~/.config/aerospace/bin/win resize up 10'
 shift-l = 'exec-and-forget ~/.config/aerospace/bin/win resize right 10'
 0       = 'balance-sizes'
 f       = 'fullscreen'
-esc     = ['mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
-enter   = ['mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+esc     = 'mode main'
+enter   = 'mode main'
 
 
 # ===========================================================================

@@ -1,5 +1,5 @@
 -- Aerospace binding mode (resize, service, ...) as a pill next to the
--- workspaces; hidden in the main mode. aerospace.toml triggers
+-- workspaces; hidden in the main mode. bin/aerospace-events triggers
 -- `aerospace_mode_change` with MODE set whenever it switches mode.
 local theme = require("theme")
 local badge = require("lib.badge")

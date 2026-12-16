@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Forwards AeroSpace events to sketchybar for as long as sketchybar runs:
+#   focused-workspace-changed, focused-monitor-changed → aerospace_workspace_change FOCUSED_WORKSPACE=<id>
+#   mode-changed                                        → aerospace_mode_change MODE=<mode>
+#   focus-changed, window-detected, binding-triggered   → aerospace_windows_change
+# Starting it again replaces the running copy. wm/aerospace.lua starts it on every load.
+set -uo pipefail
+
+pidfile="${TMPDIR:-/tmp}/sketchybar-aerospace-events.pid"
+[[ -r $pidfile ]] && kill $(<"$pidfile") 2>/dev/null
+
+fifo="$(mktemp -u "${TMPDIR:-/tmp}/sketchybar-aerospace-events.XXXXXX")"
+trap 'rm -f "$fifo"' EXIT
+trap 'exit 0' TERM INT
+
+re_event='"_event":"([^"]+)"'
+re_workspace='"workspace":"([^"]*)"'
+re_mode='"mode":"([^"]*)"'
+
+while pgrep -qx sketchybar; do
+  mkfifo "$fifo" || exit 1
+  aerospace subscribe focused-workspace-changed focused-monitor-changed mode-changed \
+    focus-changed window-detected binding-triggered >"$fifo" 2>/dev/null &
+  echo "$$ $!" >"$pidfile"
+
+  while IFS= read -r line; do
+    [[ $line =~ $re_event ]] || continue
+    case ${BASH_REMATCH[1]} in
+      focused-workspace-changed | focused-monitor-changed)
+        [[ $line =~ $re_workspace ]] &&
+          sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE="${BASH_REMATCH[1]}"
+        ;;
+      mode-changed)
+        [[ $line =~ $re_mode ]] && sketchybar --trigger aerospace_mode_change MODE="${BASH_REMATCH[1]}"
+        ;;
+      *) sketchybar --trigger aerospace_windows_change ;;
+    esac
+  done <"$fifo"
+
+  rm -f "$fifo"
+  sleep 2 # AeroSpace quit or restarted; wait for it to come back
+done
